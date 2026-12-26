@@ -35,6 +35,12 @@ the unchanged-reference recovery in a separate offline copy.
 That route leaves reference hashes unchanged and does not qualify another
 board's BootKC or physical boot.
 
+For the HP ZBook Fury 17 G7/UHD 630 adaptation, use the
+[public ZBook handoff](../../docs/ZBOOK-UHD630-BUILD.md). It retains the
+existing ZBook EFI, registers the Kaby role in the original board recipe,
+and gives the later combined scoped RenderBox/Full-Sync native snapshot
+steps. The real ZBook image/collection review and hardware test remain pending.
+
 **First-setup preflight for a newly built image:** verify that the EFI
 actually used has no `prev-lang:kbd` in OpenCore `NVRAM/Add` and has it once
 in `NVRAM/Delete` under Apple GUID

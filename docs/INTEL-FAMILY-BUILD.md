@@ -7,6 +7,11 @@ The reported 18-path signing-reservation variant, including scoped RenderBox,
 was reproduced and recovered locally. The tester's Tahoe-host rerun and
 physical ZBook test remain pending; no new Intel hardware result is claimed.
 
+The [public ZBook continuation](ZBOOK-UHD630-BUILD.md) contains both source
+helpers, role registration and the final five-file scoped RenderBox/Full-Sync
+native snapshot procedure. It retains the existing ZBook EFI and records the
+missing real recipe/KC review. It does not supply an EFI for other Intel boards.
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync

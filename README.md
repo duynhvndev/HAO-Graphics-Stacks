@@ -33,6 +33,16 @@ members to an already booted System snapshot.
 
 ## Breaking News
 
+### December 27: public ZBook UHD 630 integration handoff
+
+The [complete ZBook continuation](docs/ZBOOK-UHD630-BUILD.md) and both
+[source helpers](tools/zbook/README.md) are now public in both repositories.
+It covers the verified GPU-role registration, unchanged-EFI assembly review,
+installed GPU checks and the combined five-file scoped RenderBox/Full-Sync
+trial with native `--deploy`/`--rollback`. Original reference hashes are
+retained. The real ZBook recipe/image/KC review and target hardware test
+remain pending; no transferable image or EFI is claimed.
+
 ### December 26: Intel signing reproducibility follow-up
 
 The Kaby/UHD 630 report's 18 content differences, including scoped RenderBox,
@@ -239,8 +249,11 @@ and checksum check; hardware claims require a separate human review.
 Intel builders: the [Xcode selection, staging-permission and hash-recovery
 guide](docs/INTEL-BUILD-REPRODUCIBILITY.md) provides read-only comparisons,
 guarded corrections into new copies and a Kaby role/full-sync resume route.
-Existing reference hashes are unchanged; the reported ZBook scoped RenderBox
-mismatch is still open, with no new Intel hardware qualification.
+Existing reference hashes are unchanged; the reported ZBook signing variant,
+including scoped RenderBox, was reproduced and recovered locally. The
+tester-host rerun and physical qualification remain pending. Continue through
+the [public ZBook handoff](docs/ZBOOK-UHD630-BUILD.md) for role registration
+and the final combined scoped RenderBox/Full-Sync snapshot.
 
 The [candidate parity and installation matrix](docs/STACK-PARITY-26B131.md)
 separates the common offline GPU/RenderBox baseline from the two physical

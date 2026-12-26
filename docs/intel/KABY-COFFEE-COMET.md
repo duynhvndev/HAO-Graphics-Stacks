@@ -76,6 +76,12 @@ The GPU and scoped RenderBox hashes were recovered locally without changing
 references; the tester's Tahoe-host rerun and physical ZBook test remain pending.
 This is not a physical UHD 630 success.
 
+For mnfesq's selected fresh ZBook route, the
+[complete public handoff](../ZBOOK-UHD630-BUILD.md) includes assembly review,
+GPU-role registration, installed-file checks and the final five-file scoped
+RenderBox/Full-Sync deployment. It retains the working EFI unchanged and
+records the still-missing real recipe/KC and physical validation steps.
+
 From the repository root, with the input JSON and Metal tool environment from
 the shared guide:
 

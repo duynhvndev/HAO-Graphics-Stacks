@@ -8,6 +8,13 @@ and recovered locally**, including the scoped RenderBox. The tester's recovery
 run on his Tahoe host and the physical ZBook GPU/full-sync test are **pending**.
 These are separate checks; this is not a ZBook boot result.
 
+After the GPU/role/final Full-Sync hashes pass, use the
+[public ZBook continuation](ZBOOK-UHD630-BUILD.md). Both HAO repositories
+now include the preparation and installed-GPU checker sources, so no private
+ZIP is required. The guide registers a new GPU-role input while retaining
+the working EFI, identifies the missing actual board recipe/transfer review,
+and gives the five-file scoped RenderBox/Full-Sync native snapshot sequence.
+
 ## Explicit Xcode, SDK and staging modes
 
 Both the six-family [controller](../tools/rebuild_intel_families.py) and the
