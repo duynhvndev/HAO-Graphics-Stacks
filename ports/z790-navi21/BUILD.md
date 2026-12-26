@@ -29,6 +29,9 @@ For an Intel GPU adaptation, use the separate [Intel build reproducibility
 and recovery guide](../../docs/INTEL-BUILD-REPRODUCIBILITY.md): explicit Xcode
 selection, stock staging permissions, per-file Kaby/scoped RenderBox checks
 and offline resume are separate from this board's image/EFI procedure.
+Its [signing follow-up](../../docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant)
+also covers the exactly reproduced 18-path signature-reservation variant and
+the unchanged-reference recovery in a separate offline copy.
 That route leaves reference hashes unchanged and does not qualify another
 board's BootKC or physical boot.
 

@@ -29,6 +29,10 @@
   shared MPSGraph and OpenCL fixes and the [later full-sync SDR result](docs/RX6900XT-FULL-SYNC-RESULT.md),
   including readbacks, benchmark outcomes, retained scoped RenderBox and
   the remaining responsiveness finding. HDR remains untested.
+- **[mnfesq](https://www.insanelymac.com/forum/profile/270804-mnfesq/):** Kaby/UHD 630
+  build-reproducibility reports, preserved manifests and the signature-allocation
+  observation that enabled the [exact offline reproduction and recovery](docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant).
+  His host recovery rerun and physical ZBook test of this candidate remain pending.
 - **[proshkin2019](https://github.com/proshkin2019):** Published the
   [dual-surface ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840)
   used in local HAO trials. Derived source and helpers retain his Kit's

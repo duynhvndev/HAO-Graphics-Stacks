@@ -3,8 +3,10 @@
 This procedure prepares **offline files only** on an Intel host. It does not
 change the running System, EFI, BootKC, security settings or snapshot selection.
 The existing GPU, role and RenderBox reference hashes remain unchanged.
-The reported ZBook/UHD 630 RenderBox mismatch is **still open** pending the
-tester's original manifests; these local build checks are not a ZBook boot result.
+The reported ZBook/UHD 630 signing variant has now been **exactly reproduced
+and recovered locally**, including the scoped RenderBox. The tester's recovery
+run on his Tahoe host and the physical ZBook GPU/full-sync test are **pending**.
+These are separate checks; this is not a ZBook boot result.
 
 ## Explicit Xcode, SDK and staging modes
 
@@ -16,6 +18,12 @@ child-process `DEVELOPER_DIR`, and write `toolchain.json` with the actual
 compiler/SDK paths, hashes and host build. They do **not** run
 `xcode-select --switch`. Both scoped RenderBox stages and the final full-sync
 stage use this selected Xcode. Build subprocesses use umask `0022`.
+The selected Xcode's `codesign_allocate` is passed to build subprocesses;
+its hash and the host `/usr/bin/codesign` hash are recorded. The Intel signing
+stages and final synchronization signing explicitly use `--signature-size 0`
+with `--sign -`, retaining ad-hoc signing and strict verification. This fixes
+an otherwise host-dependent unused CMS reservation; it does not omit the
+CodeDirectory, requirements or their verification.
 
 The all-family controller additionally needs PSP/OCLP and the Metal tool
 environment in the [family input guide](INTEL-FAMILY-BUILD.md). The Kaby-only
@@ -89,13 +97,15 @@ and [base scoped RenderBox manifest](../tools/intel-reference/kaby-scoped-render
 The JSON report distinguishes modes, file contents, links and other metadata.
 The helper checks the reference JSON hashes before using them.
 
-If any RenderBox or other content differs, **stop this stage**. Keep the
+If any RenderBox or other content differs, **stop the mode-correction stage**. Keep the
 original manifests and send the report, `candidates/kaby/manifest.json`,
 `candidates/kaby/renderbox-overlay/manifest.json` and
 `components/kaby-renderbox-helper/manifest.json`. Include `sw_vers`,
 `xcode-select -p`, `xcrun --find clang`, `xcrun clang --version`, and the
 configured clang/SDK paths. No Apple binary or private EFI is needed.
 Do not overwrite your generated manifests or accept new reference hashes.
+The exactly reproduced signature-reservation variant described below has its
+own guarded recovery route. Other content differences still require diagnosis.
 
 If it prints `Mode-only reconciliation allowed: yes`, a new corrected copy
 can be made:
@@ -114,6 +124,75 @@ complete code containers. It does not re-sign a different binary. The
 original candidate remains unchanged. This per-file correction is currently
 implemented for **Kaby/Coffee/Comet**, not unprovided reference inventories
 of other families.
+
+## Recover the reproduced signature-reservation variant
+
+The supplied ZBook comparison contained 18 content differences and no mode
+differences. An offline build using the original scripts with an explicit
+18,000-byte CMS reservation reproduced **all 151 inventory entries and both
+original manifests exactly**, including all reported differing hashes.
+This establishes the signing-allocation cause for that exact output, rather
+than inferring it from file sizes alone. Apple's published
+[signer implementation](https://github.com/apple-oss-distributions/Security/blob/main/OSX/libsecurity_codesigning/lib/CodeSigner.cpp)
+contains the 18,000-byte default; its
+[Mach-O signing path](https://github.com/apple-oss-distributions/Security/blob/main/OSX/libsecurity_codesigning/lib/signer.cpp)
+uses that value in the allocation estimate.
+
+The known source inventory is
+`b513fd0c01aae178e873edd0ea31a7ad6989741f8b09f49d87418af130cd6f25`;
+its base RenderBox manifest is
+`2d7ffd11a0868112cb3591835841c994e878cabc30df461b5576e97b4d3bf4f0`.
+These are **diagnostic input identities**, not new accepted build references.
+The shader resource already matches. Do not edit or truncate signature bytes.
+
+Update this checkout normally, preserving any local changes, then use the
+same `PY`, `CANDIDATE`, `HAO_SOURCE` and new `REVIEW` directory defined above:
+
+```sh
+"$PY" -I -B tools/reconcile_kaby_signatures.py \
+  --candidate "$CANDIDATE" --report "$REVIEW/signature-preflight.json"
+```
+
+Continue only if this reports `PASS: known signature-reservation variant`.
+The recovery tool accepts only that exactly reproduced input, its consistent
+manifests, expected modes/links and original four-file overlay. Create a new
+offline copy; no sudo is needed:
+
+```sh
+"$PY" -I -B tools/reconcile_kaby_signatures.py \
+  --candidate "$CANDIDATE" --hao "$HAO_SOURCE" \
+  --out "$REVIEW/signature-corrected/kaby" \
+  --report "$REVIEW/signature-recovery.json"
+
+"$PY" -I -B tools/reconcile_kaby_staging.py \
+  --candidate "$REVIEW/signature-corrected/kaby" \
+  --report "$REVIEW/corrected-comparison.json"
+```
+
+Recovery copies with native `ditto`, uses standard ad-hoc signing with
+`--signature-size 0`, and requires **151/151 exact entries, all 16 Mach-O
+signatures, nine complete code objects, the original HAO row and both original
+manifest byte hashes** before publishing the new local output directory.
+It regenerates derived metadata from the checked files; it never replaces
+the public references with the tester's hashes. An unexpected input or final
+mismatch stops the operation. The original candidate and installed system
+remain unchanged.
+
+To finish the offline role/full-sync stages with your existing input JSON:
+
+```sh
+INPUTS=/path/to/your/existing/kaby-inputs.json
+"$PY" -I -B tools/build_kaby_full_sync.py \
+  --inputs "$INPUTS" --candidate "$REVIEW/signature-corrected/kaby" \
+  --out "$REVIEW/signature-resumed-build"
+```
+
+This route does not re-extract the donor. Keep the previously verified stock
+role, original `26B131` resources/cache, `25G342` donor/KDK and Xcode inputs.
+All six reference hashes in the table below remain unchanged. The
+[signing follow-up evidence](../evidence/intel-signing-reservation-26b131.json)
+separates the exact local reproduction/recovery from the tester's pending
+Tahoe-host rerun and physical ZBook test.
 
 ## Build or resume the Kaby role and final full-sync
 
@@ -188,4 +267,5 @@ accelerated systems use the [full-sync native snapshot procedure](CHRISTMAS-META
 only after exact GPU/scoped RenderBox input checks, with `--check`,
 `--deploy`, `--verify` and `--rollback`. None of the recovery commands above
 deploys an overlay. Offline Kaby reproduction does not establish a physical
-UHD 630 boot, display/Metal result or a solution to the reported ZBook mismatch.
+UHD 630 boot or display/Metal result. Local recovery of the signing mismatch
+does not substitute for the tester's own host rerun and hardware verification.

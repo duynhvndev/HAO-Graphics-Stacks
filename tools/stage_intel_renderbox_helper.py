@@ -126,6 +126,10 @@ def build(x299: Path, output: Path, variant: str, sdk: Path, clang: Path | None 
             "    if args.scoped_helper:\n"
             "        raise ValueError('External helper is not accepted for Intel candidates')\n"
             "    if args.output.exists() or args.output.is_symlink():", 1)
+    # Keep the pinned X299 source intact. Only the generated Intel preparer
+    # receives the explicit ad-hoc CMS reservation, independent of host defaults.
+    replace(prepare, "run('/usr/bin/codesign', '--force', '--sign', '-'",
+            "run('/usr/bin/codesign', '--force', '--sign', '-', '--signature-size', '0'", 2)
     helper = output / "rbfix.dylib"
     compiled = subprocess.run(
         ["xcrun", "clang", "-arch", "x86_64", "-mmacosx-version-min=26.0",
@@ -138,7 +142,8 @@ def build(x299: Path, output: Path, variant: str, sdk: Path, clang: Path | None 
     if compiled.returncode:
         raise ValueError(f"Intel RenderBox helper compilation failed: {compiled.stderr[-2000:]}")
     subprocess.run(["/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none",
-                    str(helper)], check=True, capture_output=True)
+                    "--signature-size", "0", str(helper)], check=True,
+                   capture_output=True, env=environment)
     subprocess.run(["/usr/bin/codesign", "--verify", "--strict", str(helper)],
                    check=True, capture_output=True)
     record = {

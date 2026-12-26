@@ -3,8 +3,9 @@
 **Build reproducibility:** use the [explicit Xcode selection, stock-role
 permission checks and Kaby recovery/resume guide](INTEL-BUILD-REPRODUCIBILITY.md)
 when a reference hash differs. The reference hashes remain unchanged.
-The reported ZBook scoped RenderBox mismatch remains open; no new Intel
-hardware result is claimed.
+The reported 18-path signing-reservation variant, including scoped RenderBox,
+was reproduced and recovered locally. The tester's Tahoe-host rerun and
+physical ZBook test remain pending; no new Intel hardware result is claimed.
 
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)

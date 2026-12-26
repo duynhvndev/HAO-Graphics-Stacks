@@ -69,10 +69,12 @@ See the [shared input guide](../INTEL-FAMILY-BUILD.md).
 
 For a focused GPU + HAO role + final full-sync build, or to resume after a
 Stage 07 reference mismatch, use the [Kaby reproducibility and recovery
-procedure](../INTEL-BUILD-REPRODUCIBILITY.md). It fixes the compiler selection,
-compares actual files and permits only verified mode corrections in a new
-copy. The reported ZBook RenderBox manifest mismatch is still unresolved;
-its original manifests are needed. This is not a physical UHD 630 success.
+procedure](../INTEL-BUILD-REPRODUCIBILITY.md). It fixes compiler/signing selection
+and compares actual files. Separate guarded tools recover mode-only differences
+or the exactly reproduced 18-path signature-reservation variant in new copies.
+The GPU and scoped RenderBox hashes were recovered locally without changing
+references; the tester's Tahoe-host rerun and physical ZBook test remain pending.
+This is not a physical UHD 630 success.
 
 From the repository root, with the input JSON and Metal tool environment from
 the shared guide:

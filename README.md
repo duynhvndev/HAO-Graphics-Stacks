@@ -33,6 +33,15 @@ members to an already booted System snapshot.
 
 ## Breaking News
 
+### December 26: Intel signing reproducibility follow-up
+
+The Kaby/UHD 630 report's 18 content differences, including scoped RenderBox,
+were reproduced exactly by a host-dependent 18,000-byte signing reservation.
+The [fixed signing and guarded recovery route](docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant)
+recovers a separate offline copy to the **unchanged** published GPU/RenderBox
+hashes. The tester's own Tahoe-host recovery run and physical ZBook test are
+still pending; this is not a new Intel hardware result.
+
 ### December 26: app camera and audio permissions
 
 **December 26 app-permission result:** Logi Tune, OBS and Loopback/ARK now work on the physical X299 after [six scoped TCC grants](docs/APP-DEVICE-PERMISSIONS.md), with AMFI, graphics files and the System snapshot retained. [Source, Intel build/apply/verify/revoke guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-26-DEVICE-PERMISSIONS.md). This does not change any GPU candidate’s hardware-test status.

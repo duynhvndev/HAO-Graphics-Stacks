@@ -36,6 +36,12 @@ def build_environment(clang, sdk):
     version = subprocess.check_output([str(clang), '--version'], env=environment, text=True)
     if CLANG_VERSION not in version.splitlines():
         raise ValueError('compiler differs from the reference: ' + CLANG_VERSION)
+    allocate = Path(subprocess.check_output(
+        ['/usr/bin/xcrun', '--find', 'codesign_allocate'],
+        env=environment, text=True).strip()).resolve()
+    if not allocate.is_file() or not allocate.is_relative_to(developer):
+        raise ValueError('codesign_allocate must belong to the selected Xcode')
+    environment['CODESIGN_ALLOCATE'] = str(allocate)
     record = {
         'host_architecture': platform.machine(),
         'host_build': subprocess.check_output(['/usr/bin/sw_vers', '-buildVersion'], text=True).strip(),
@@ -43,6 +49,9 @@ def build_environment(clang, sdk):
         'clang_sha256': sha(clang), 'clang_version': version,
         'sdk': str(sdk), 'sdk_version': settings['Version'],
         'sdk_settings_sha256': sha(settings_path), 'subprocess_umask': '0022',
+        'codesign': '/usr/bin/codesign', 'codesign_sha256': sha('/usr/bin/codesign'),
+        'codesign_allocate': str(allocate), 'codesign_allocate_sha256': sha(allocate),
+        'adhoc_signature_size_argument': '0',
         'global_xcode_selection_changed': False,
     }
     return environment, record
