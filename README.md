@@ -1,19 +1,19 @@
 # HAO Graphics Stacks
 
-**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](docs/RADEON-VII-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
-
-<a href="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII with LG 34WK95U-W: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
-
-*Physical X299/Radeon VII: LG 34WK95U-W (LG HDR 5K in macOS), 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
-
 [![Technical illustration of three GPU generations feeding a layered graphics stack and Golden Gate display](artwork/graphics-stacks-cover.png)](artwork/graphics-stacks-cover.png)
 
 *Illustrative cover artwork for the graphics library. Card-by-card test status is documented below.*
 
+## About this project
+
 Graphics sources and test results for the [HAO-X299 Golden Gate project](https://github.com/kgp-macPro/HAO-X299)
 and other HAO machines.
 
-**December 26 app-permission result:** Logi Tune, OBS and Loopback/ARK now work on the physical X299 after [six scoped TCC grants](docs/APP-DEVICE-PERMISSIONS.md), with AMFI, graphics files and the System snapshot retained. [Source, Intel build/apply/verify/revoke guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-26-DEVICE-PERMISSIONS.md). This does not change any GPU candidate’s hardware-test status.
+The library organizes **family-specific GPU roles, scoped RenderBox overlays
+and full-sync candidates**, with pinned inputs, build instructions and
+post-install update routes. Its purpose is to make the graphics work
+reproducible across supported AMD and Intel families and to give testers a
+clear record of what has been built, checked offline and physically tested.
 
 This separate repository collects **HAO-specific graphics work** and physical
 test results. An upstream driver is not an HAO driver merely because its
@@ -27,14 +27,25 @@ and driver hashes, then points to the exact X299, Z790, Intel or AMD build
 and post-install steps. An offline GPU role alone cannot add its kernel
 members to an already booted System snapshot.
 
-**Native snapshot deployment and rollback — December 24:** the supplied
-[`--check` / `--deploy` / `--rollback` helper](docs/SNAPSHOT-ROLLBACK.md)
-uses native `bless --snapshot UUID` with a fixed, verified stable fallback.
-The current post-install guides use this helper rather than HAO's live
-revert. Native selection and a one-file deployment have been exercised on
-the physical X299; each GPU retains its separately documented test status.
+[Breaking News](#breaking-news) · [Graphics cards and test status](#graphics-cards-and-test-status)
+· [Build and snapshot routes](docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md)
+· [Testing workflow](#the-simple-path-for-a-tester) · [Credits](CREDITS.md)
 
-## December 24 breakthrough: flicker-free transparent Glass on Radeon VII
+## Breaking News
+
+### December 26: app camera and audio permissions
+
+**December 26 app-permission result:** Logi Tune, OBS and Loopback/ARK now work on the physical X299 after [six scoped TCC grants](docs/APP-DEVICE-PERMISSIONS.md), with AMFI, graphics files and the System snapshot retained. [Source, Intel build/apply/verify/revoke guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-26-DEVICE-PERMISSIONS.md). This does not change any GPU candidate’s hardware-test status.
+
+### December 25: native LG HDR restored
+
+**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](docs/RADEON-VII-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
+
+<a href="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII with LG 34WK95U-W: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
+
+*Physical X299/Radeon VII: LG 34WK95U-W (LG HDR 5K in macOS), 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
+
+### December 24 breakthrough: flicker-free transparent Glass on Radeon VII
 
 **A Christmas present from [proshkin2019](https://github.com/proshkin2019) to
 all of us:** our HAO adaptation of his
@@ -69,7 +80,16 @@ snapshot-update/rollback guide](docs/CHRISTMAS-METAL-SYNC.md)
 · [13-way build evidence](evidence/christmas-metal-sync-offline-26b131.json)
 · [offline HAO scope checks](evidence/christmas-metal-sync-offline-scope-26b131.json).
 
-## December 23 checkpoint: Intel HD/UHD and RenderBox ring-sync
+### December 24: native snapshot deployment and rollback
+
+**Native snapshot deployment and rollback — December 24:** the supplied
+[`--check` / `--deploy` / `--rollback` helper](docs/SNAPSHOT-ROLLBACK.md)
+uses native `bless --snapshot UUID` with a fixed, verified stable fallback.
+The current post-install guides use this helper rather than HAO's live
+revert. Native selection and a one-file deployment have been exercised on
+the physical X299; each GPU retains its separately documented test status.
+
+### December 23 checkpoint: Intel HD/UHD and RenderBox ring-sync
 
 The following checkpoint records the earlier ring-only implementation.
 Use the December 24 guide above for the complete current synchronization output.
@@ -107,7 +127,7 @@ became dark and opaque on that installation. This reversible user setting
 does not fix transparent Glass and is **not a hardware result for the ten
 offline family candidates**. [Physical observation and limits](docs/AMD-RINGSYNC-TRIAL.md#reduce-transparency-accessibility-workaround-on-x299).
 
-## Current scoped RenderBox source update
+### Current scoped RenderBox source update
 
 The corrected host policy and FileProvider initialization fix are integrated
 into the **RX 6800 XT, shared Navi 21, Navi 23 `73ff`, selected Polaris and
@@ -131,7 +151,7 @@ scoped-only checkpoint; the [December 24 full-sync report](docs/DECEMBER-24-RX68
 now records flicker-free SDR with matching supplied 12/12 hashes and active
 WindowServer synchronization output; HDR artifacts remain open.
 
-## Featured physical milestone: Z790 with RX 6800 XT
+### Featured physical milestone: Z790 with RX 6800 XT
 
 **New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](docs/DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. All **12/12 supplied installed hashes** and the overlay manifest now match our published reference, including the retained MPSGraph helper. Native snapshot/fallback verification, strict-signature output and the active WindowServer synchronization line have been supplied by the tester. The benchmark file, fresh OpenCL/RenderBox hash lists and longer-uptime checks remain separate evidence.
 
