@@ -47,6 +47,7 @@
   is linked as upstream porting research; it is not packaged here as an
   HAO-tested driver. Its own licence and required notice apply to any later
   import.
+- **[Jeremy Legendre / TCCPlus](https://github.com/jslegendre/tccplus), Dortania and [NullMoth / Liberator](https://github.com/nullmoth/liberator):** the TCC.framework technique, missing-prompt configuration reference and reviewed RuntimeCheck source informed the separately published [X299 camera/audio permission repair](docs/APP-DEVICE-PERMISSIONS.md). Its exact source, scope and physical evidence are maintained in HAO-X299; no permission helper binary is packaged in this graphics library.
 - **RX4Darwin contributors:** [AMDRadeonRDNA4](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)
   is linked as the RDNA 4 source and as a base for NullMoth's RDNA 3 research.
   It is not packaged here as an HAO-tested driver and retains its own licence.

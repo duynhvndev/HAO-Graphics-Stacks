@@ -12,6 +12,9 @@
 
 Graphics sources and test results for the [HAO-X299 Golden Gate project](https://github.com/kgp-macPro/HAO-X299)
 and other HAO machines.
+
+**December 26 app-permission result:** Logi Tune, OBS and Loopback/ARK now work on the physical X299 after [six scoped TCC grants](docs/APP-DEVICE-PERMISSIONS.md), with AMFI, graphics files and the System snapshot retained. [Source, Intel build/apply/verify/revoke guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-26-DEVICE-PERMISSIONS.md). This does not change any GPU candidate’s hardware-test status.
+
 This separate repository collects **HAO-specific graphics work** and physical
 test results. An upstream driver is not an HAO driver merely because its
 source is linked here. The Radeon VII helpers have a physical result on our
@@ -361,6 +364,7 @@ changes the licensing of NullMoth, RX4Darwin or Apple software.
 
 ## Credits
 
+- **[Jeremy Legendre / TCCPlus](https://github.com/jslegendre/tccplus), Dortania and [NullMoth / Liberator](https://github.com/nullmoth/liberator):** technique, configuration documentation and reviewed API reference for the separate [X299 app-permission repair](docs/APP-DEVICE-PERMISSIONS.md). The source and exact physical attribution are hosted in HAO-X299.
 - **KGP / HAO-X299:** Radeon VII adaptation, the two HAO helper binaries,
   physical X299 testing and this repository. Development and documentation
   were carried out with **Codex** as an assistant.
