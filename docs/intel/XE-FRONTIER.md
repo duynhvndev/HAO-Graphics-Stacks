@@ -1,4 +1,13 @@
-# UHD 770 and Core Ultra 200S / 200S Plus: local research registry
+# Xe frontier: Tiger Lake port, UHD 770 and Core Ultra research
+
+
+**December 27 — separate Tiger Lake `8086:9a49` experiment:** the
+[HAO kernel/userspace port, scoped RenderBox and Full-Sync build](../IRIS-XE-9A49-BUILD.md)
+is now reproducible offline for macOS 27.2.1 / 26B131 (native Darwin 27.2.0),
+including an exact-UUID Xe collection link. Physical/effective 9a49 and explicit
+opt-in are required. No accelerated Surface/Xe boot is claimed. This route
+uses WhateverXe/Graphics and does not expand the Kaby/Ice donor-copy builder.
+The following UHD 770 / Core Ultra targets remain separate, unported research.
 
 These targets are indexed in
 [`intel_gpu_families.json`](../../tools/intel_gpu_families.json) as

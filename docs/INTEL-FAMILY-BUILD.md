@@ -1,5 +1,23 @@
 # Intel family source builds for Golden Gate 26B131
 
+**Iris Xe update:** a separate [8086:9a49 kernel and graphics test candidate](IRIS-XE-9A49-BUILD.md)
+now exists, including scoped RenderBox and final Full-Sync. Its offline builds
+and exact-UUID KC link pass; physical Xe tests remain open. This page's six
+Apple/OCLP donor profiles and their reference hashes remain unchanged.
+
+
+**Build reproducibility:** use the [explicit Xcode selection, stock-role
+permission checks and Kaby recovery/resume guide](INTEL-BUILD-REPRODUCIBILITY.md)
+when a reference hash differs. The reference hashes remain unchanged.
+The reported 18-path signing-reservation variant, including scoped RenderBox,
+was reproduced and recovered locally. The tester's Tahoe-host rerun and
+physical ZBook test remain pending; no new Intel hardware result is claimed.
+
+The [public ZBook continuation](ZBOOK-UHD630-BUILD.md) contains both source
+helpers, role registration and the final five-file scoped RenderBox/Full-Sync
+native snapshot procedure. It retains the existing ZBook EFI and records the
+missing real recipe/KC review. It does not supply an EFI for other Intel boards.
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
@@ -32,7 +50,8 @@ they are separately staged userspace overlays, not physical Intel results.
 ## Families and device profiles
 
 There are five additional driver families beyond the existing HD 4000 work,
-so **six driver families in total**. Shared build tools avoid maintaining a
+so **six Apple/OCLP donor families in this builder**. The separate Iris Xe9a49
+port uses its dedicated guide above. Shared tools avoid maintaining a
 separate source tree for every retail GPU name.
 
 | Driver family | Models covered by the source profile | Driver / framebuffer |
@@ -129,6 +148,7 @@ Prepare a local JSON file containing these input paths:
   "x299": "/path/to/HAO-X299",
   "psp": "/path/to/Universal-Binaries.dmg",
   "psp_root": "/path/to/read-only-mounted-Universal-Binaries",
+  "clang": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
   "sdk": "/path/to/MacOSX26.5.sdk",
   "system": "/path/to/26B131-System-root",
   "stock_role": "/path/to/25G342-HAO-extensions-role",
@@ -138,9 +158,16 @@ Prepare a local JSON file containing these input paths:
 }
 ```
 
+The controller requires the explicit Xcode `clang` path and checks clang
+`21.0.0 (clang-2100.1.1.101)` with SDK `26.5`. Its child processes select
+that developer directory without changing global Xcode settings. It records
+the actual toolchain in `toolchain.json` and uses subprocess umask `0022`.
+
 The `25G342` cache directory must also hold its `.map` and
 `SystemVersion.plist`, as required by the preflight. Use the unmodified stock
-extensions role from the HAO assembly inputs. The pinned PSP archive is
+extensions role from the HAO assembly inputs. Its pinned staging hash
+includes permissions; follow the [stock-role check](INTEL-BUILD-REPRODUCIBILITY.md#check-or-correct-a-stock-role)
+if a fresh producer stages its regular files differently. The pinned PSP archive is
 SHA-256 `1c290781bc726759ff37a110ffcb7182a6c6fd3d8ebce112d134d482c8de52a3`;
 its publicly documented mounting password is `password`. Mount all donor
 images read-only. No private binary from an Intel tester is required.

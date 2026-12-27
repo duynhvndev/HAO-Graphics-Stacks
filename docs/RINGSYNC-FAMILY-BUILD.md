@@ -1,5 +1,11 @@
 # Family ring-sync source builds and snapshot trials on `26B131`
 
+**Iris Xe 8086:9a49 now has a separate test candidate:** use its
+[complete kernel/GPU/scoped RenderBox/final Full-Sync guide](IRIS-XE-9A49-BUILD.md).
+This older ring-only builder is not its installation route. Its offline link
+passes; physical Xe tests remain pending.
+
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync

@@ -3,6 +3,14 @@
 - **KGP / HAO-X299:** Radeon VII adaptation, the two HAO helper binaries,
   physical X299 testing and the build-specific documentation in this repo.
   Development, source review and documentation were carried out with **Codex**.
+- **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe):**
+  WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6)
+  supply the foundation of the experimental [Iris Xe 9a49 HAO port](docs/IRIS-XE-9A49-BUILD.md).
+  Its inherited vit9696/WhateverGreen/Lilu/MacKernelSDK attribution and source
+  licenses are retained. KGP/Codex implemented the separate exact-OS/device
+  kernel contract, local compiler/Metal/VA adapters, independent verification
+  and HAO recipe preparation. No physical Xe success is attributed to this
+  offline integration. [Notices and limits](tools/iris_xe/NOTICE.md).
 - **lythka and HAO contributors:** [HAO Patcher](https://github.com/lythka/hao-patcher)
   and [HAO Runtime](https://github.com/lythka/hao-runtime), the translation
   foundation used by the X299 project. The Intel build route pins
@@ -29,6 +37,10 @@
   shared MPSGraph and OpenCL fixes and the [later full-sync SDR result](docs/RX6900XT-FULL-SYNC-RESULT.md),
   including readbacks, benchmark outcomes, retained scoped RenderBox and
   the remaining responsiveness finding. HDR remains untested.
+- **[mnfesq](https://www.insanelymac.com/forum/profile/270804-mnfesq/):** Kaby/UHD 630
+  build-reproducibility reports, preserved manifests and the signature-allocation
+  observation that enabled the [exact offline reproduction and recovery](docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant).
+  His host recovery rerun and physical ZBook test of this candidate remain pending.
 - **[proshkin2019](https://github.com/proshkin2019):** Published the
   [dual-surface ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840)
   used in local HAO trials. Derived source and helpers retain his Kit's
@@ -47,6 +59,7 @@
   is linked as upstream porting research; it is not packaged here as an
   HAO-tested driver. Its own licence and required notice apply to any later
   import.
+- **[Jeremy Legendre / TCCPlus](https://github.com/jslegendre/tccplus), Dortania and [NullMoth / Liberator](https://github.com/nullmoth/liberator):** the TCC.framework technique, missing-prompt configuration reference and reviewed RuntimeCheck source informed the separately published [X299 camera/audio permission repair](docs/APP-DEVICE-PERMISSIONS.md). Its exact source, scope and physical evidence are maintained in HAO-X299; no permission helper binary is packaged in this graphics library.
 - **RX4Darwin contributors:** [AMDRadeonRDNA4](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)
   is linked as the RDNA 4 source and as a base for NullMoth's RDNA 3 research.
   It is not packaged here as an HAO-tested driver and retains its own licence.

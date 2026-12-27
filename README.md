@@ -1,17 +1,20 @@
 # HAO Graphics Stacks
 
-**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](docs/RADEON-VII-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
-
-<a href="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII with LG 34WK95U-W: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
-
-*Physical X299/Radeon VII: LG 34WK95U-W (LG HDR 5K in macOS), 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
-
 [![Technical illustration of three GPU generations feeding a layered graphics stack and Golden Gate display](artwork/graphics-stacks-cover.png)](artwork/graphics-stacks-cover.png)
 
 *Illustrative cover artwork for the graphics library. Card-by-card test status is documented below.*
 
+## About this project
+
 Graphics sources and test results for the [HAO-X299 Golden Gate project](https://github.com/kgp-macPro/HAO-X299)
 and other HAO machines.
+
+The library organizes **family-specific GPU roles, scoped RenderBox overlays
+and full-sync candidates**, with pinned inputs, build instructions and
+post-install update routes. Its purpose is to make the graphics work
+reproducible across supported AMD and Intel families and to give testers a
+clear record of what has been built, checked offline and physically tested.
+
 This separate repository collects **HAO-specific graphics work** and physical
 test results. An upstream driver is not an HAO driver merely because its
 source is linked here. The Radeon VII helpers have a physical result on our
@@ -24,14 +27,58 @@ and driver hashes, then points to the exact X299, Z790, Intel or AMD build
 and post-install steps. An offline GPU role alone cannot add its kernel
 members to an already booted System snapshot.
 
-**Native snapshot deployment and rollback — December 24:** the supplied
-[`--check` / `--deploy` / `--rollback` helper](docs/SNAPSHOT-ROLLBACK.md)
-uses native `bless --snapshot UUID` with a fixed, verified stable fallback.
-The current post-install guides use this helper rather than HAO's live
-revert. Native selection and a one-file deployment have been exercised on
-the physical X299; each GPU retains its separately documented test status.
+[Breaking News](#breaking-news) · [Graphics cards and test status](#graphics-cards-and-test-status)
+· [Build and snapshot routes](docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md)
+· [Testing workflow](#the-simple-path-for-a-tester) · [Credits](CREDITS.md)
 
-## December 24 breakthrough: flicker-free transparent Glass on Radeon VII
+## Breaking News
+
+### December 27: experimental Iris Xe 8086:9a49 kernel and graphics port
+
+A separate **Tiger Lake Iris Xe / `8086:9a49`** candidate now combines a
+source-level Golden Gate kernel port, three TGL kernel extensions, the
+81-file Xe userspace stack, scoped RenderBox and final Full-Sync. Two complete
+builds match; CPU/native-input checks and an exact-UUID offline collection
+link pass. **No physical accelerated Xe boot or flicker-free Xe result is
+claimed.** macOS **27.2.1 / `26B131`** uses native Darwin **27.2.0** here.
+The [complete implementation and build/assembly/snapshot guide](docs/IRIS-XE-9A49-BUILD.md)
+and [test record](evidence/iris-xe-9a49-26b131.json) cover the inputs, owner-EFI
+trial derivative, Data role and fixed native rollback. Existing six-family
+Intel and AMD reference hashes are unchanged.
+
+
+### December 27: public ZBook UHD 630 integration handoff
+
+The [complete ZBook continuation](docs/ZBOOK-UHD630-BUILD.md) and both
+[source helpers](tools/zbook/README.md) are now public in both repositories.
+It covers the verified GPU-role registration, unchanged-EFI assembly review,
+installed GPU checks and the combined five-file scoped RenderBox/Full-Sync
+trial with native `--deploy`/`--rollback`. Original reference hashes are
+retained. The real ZBook recipe/image/KC review and target hardware test
+remain pending; no transferable image or EFI is claimed.
+
+### December 26: Intel signing reproducibility follow-up
+
+The Kaby/UHD 630 report's 18 content differences, including scoped RenderBox,
+were reproduced exactly by a host-dependent 18,000-byte signing reservation.
+The [fixed signing and guarded recovery route](docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant)
+recovers a separate offline copy to the **unchanged** published GPU/RenderBox
+hashes. The tester's own Tahoe-host recovery run and physical ZBook test are
+still pending; this is not a new Intel hardware result.
+
+### December 26: app camera and audio permissions
+
+**December 26 app-permission result:** Logi Tune, OBS and Loopback/ARK now work on the physical X299 after [six scoped TCC grants](docs/APP-DEVICE-PERMISSIONS.md), with AMFI, graphics files and the System snapshot retained. [Source, Intel build/apply/verify/revoke guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-26-DEVICE-PERMISSIONS.md). This does not change any GPU candidate’s hardware-test status.
+
+### December 25: native LG HDR restored
+
+**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](docs/RADEON-VII-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
+
+<a href="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII with LG 34WK95U-W: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
+
+*Physical X299/Radeon VII: LG 34WK95U-W (LG HDR 5K in macOS), 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
+
+### December 24 breakthrough: flicker-free transparent Glass on Radeon VII
 
 **A Christmas present from [proshkin2019](https://github.com/proshkin2019) to
 all of us:** our HAO adaptation of his
@@ -66,7 +113,16 @@ snapshot-update/rollback guide](docs/CHRISTMAS-METAL-SYNC.md)
 · [13-way build evidence](evidence/christmas-metal-sync-offline-26b131.json)
 · [offline HAO scope checks](evidence/christmas-metal-sync-offline-scope-26b131.json).
 
-## December 23 checkpoint: Intel HD/UHD and RenderBox ring-sync
+### December 24: native snapshot deployment and rollback
+
+**Native snapshot deployment and rollback — December 24:** the supplied
+[`--check` / `--deploy` / `--rollback` helper](docs/SNAPSHOT-ROLLBACK.md)
+uses native `bless --snapshot UUID` with a fixed, verified stable fallback.
+The current post-install guides use this helper rather than HAO's live
+revert. Native selection and a one-file deployment have been exercised on
+the physical X299; each GPU retains its separately documented test status.
+
+### December 23 checkpoint: Intel HD/UHD and RenderBox ring-sync
 
 The following checkpoint records the earlier ring-only implementation.
 Use the December 24 guide above for the complete current synchronization output.
@@ -104,7 +160,7 @@ became dark and opaque on that installation. This reversible user setting
 does not fix transparent Glass and is **not a hardware result for the ten
 offline family candidates**. [Physical observation and limits](docs/AMD-RINGSYNC-TRIAL.md#reduce-transparency-accessibility-workaround-on-x299).
 
-## Current scoped RenderBox source update
+### Current scoped RenderBox source update
 
 The corrected host policy and FileProvider initialization fix are integrated
 into the **RX 6800 XT, shared Navi 21, Navi 23 `73ff`, selected Polaris and
@@ -128,7 +184,7 @@ scoped-only checkpoint; the [December 24 full-sync report](docs/DECEMBER-24-RX68
 now records flicker-free SDR with matching supplied 12/12 hashes and active
 WindowServer synchronization output; HDR artifacts remain open.
 
-## Featured physical milestone: Z790 with RX 6800 XT
+### Featured physical milestone: Z790 with RX 6800 XT
 
 **New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](docs/DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. All **12/12 supplied installed hashes** and the overlay manifest now match our published reference, including the retained MPSGraph helper. Native snapshot/fallback verification, strict-signature output and the active WindowServer synchronization line have been supplied by the tester. The benchmark file, fresh OpenCL/RenderBox hash lists and longer-uptime checks remain separate evidence.
 
@@ -203,6 +259,15 @@ For maintenance and contributions, see [UPDATING](UPDATING.md) and
 and checksum check; hardware claims require a separate human review.
 
 ## Graphics cards and test status
+
+Intel builders: the [Xcode selection, staging-permission and hash-recovery
+guide](docs/INTEL-BUILD-REPRODUCIBILITY.md) provides read-only comparisons,
+guarded corrections into new copies and a Kaby role/full-sync resume route.
+Existing reference hashes are unchanged; the reported ZBook signing variant,
+including scoped RenderBox, was reproduced and recovered locally. The
+tester-host rerun and physical qualification remain pending. Continue through
+the [public ZBook handoff](docs/ZBOOK-UHD630-BUILD.md) for role registration
+and the final combined scoped RenderBox/Full-Sync snapshot.
 
 The [candidate parity and installation matrix](docs/STACK-PARITY-26B131.md)
 separates the common offline GPU/RenderBox baseline from the two physical
@@ -281,6 +346,7 @@ remain unconfirmed in the public report.
 | Intel Skylake HD 515/520/530, Iris 540/550/Pro 580 | [Source candidate, HAO role and test guide](docs/intel/SKYLAKE.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. HD 510 excluded. |
 | Intel Kaby/Coffee/Comet HD 615/620/630, Iris Plus 640/645/650/655, UHD 617/620/630 | [Source candidate, HAO role and test guide](docs/intel/KABY-COFFEE-COMET.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** exact-package Metal readback remains open. HD 610/UHD 610 excluded. |
 | Intel Ice Lake Iris Plus G4/G7 (`8a5a`, `8a5c`, `8a51`, `8a52`, `8a53`) | [Source candidate, HAO role and test guide](docs/intel/ICE-LAKE.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. G1 excluded. |
+| Intel Tiger Lake Iris Xe (`8086:9a49` only) | [Experimental source port and complete build guide](docs/IRIS-XE-9A49-BUILD.md) | **Offline built and exact-UUID linked**, with Xe GPUBundles, scoped RenderBox and Full-Sync. Owner Surface EFI/full-image binding and all physical GPU/display tests remain open. Other Xe IDs and later OS builds are excluded. |
 | Intel UHD 770 (`4680`, `a780`), Core Ultra 200S / 200S Plus (`7d67` documented) | [Local research registry](docs/intel/XE-FRONTIER.md) | **No HAO driver package or physical qualification yet.** External source routes require separate integration. |
 
 The table is an index, not an interchangeable driver or EFI list. The next
@@ -355,6 +421,13 @@ changes the licensing of NullMoth, RX4Darwin or Apple software.
 
 ## Credits
 
+- **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe):**
+  WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6)
+  are the foundation of the separate [experimental Iris Xe 9a49 HAO port](docs/IRIS-XE-9A49-BUILD.md).
+  Their inherited notices remain intact; KGP/Codex implemented the HAO port,
+  scoped integration and offline verification. Physical Xe qualification is open.
+
+- **[Jeremy Legendre / TCCPlus](https://github.com/jslegendre/tccplus), Dortania and [NullMoth / Liberator](https://github.com/nullmoth/liberator):** technique, configuration documentation and reviewed API reference for the separate [X299 app-permission repair](docs/APP-DEVICE-PERMISSIONS.md). The source and exact physical attribution are hosted in HAO-X299.
 - **KGP / HAO-X299:** Radeon VII adaptation, the two HAO helper binaries,
   physical X299 testing and this repository. Development and documentation
   were carried out with **Codex** as an assistant.

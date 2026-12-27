@@ -112,7 +112,8 @@ def sign_payload(payload):
    with p.open('rb') as f:magic=f.read(4)
    if magic in MAGICS:
     p.chmod(0o755)
-    command('codesign','--force','--sign','-','--timestamp=none',
+    command('/usr/bin/codesign','--force','--sign','-','--timestamp=none',
+            '--signature-size','0',
             '--preserve-metadata=identifier,entitlements,flags,runtime',p)
     binaries.append(p)
  code=[];partial=[]
@@ -126,10 +127,11 @@ def sign_payload(payload):
   if exe and main.is_file():code.append(p)
   else:partial.append(str(p.relative_to(payload)))
  for p in sorted(code,key=lambda p:(-len(p.parts),str(p))):
-  command('codesign','--force','--sign','-','--timestamp=none',
+  command('/usr/bin/codesign','--force','--sign','-','--timestamp=none',
+          '--signature-size','0',
           '--preserve-metadata=identifier,entitlements,flags,runtime',p)
- for p in code:command('codesign','--verify','--deep','--strict',p)
- for p in binaries:command('codesign','--verify','--strict',p)
+ for p in code:command('/usr/bin/codesign','--verify','--deep','--strict',p)
+ for p in binaries:command('/usr/bin/codesign','--verify','--strict',p)
  return {'mach_o_files':len(binaries),'complete_code_objects':len(code),
          'framework_merge_roots':sorted(partial)}
 

@@ -25,6 +25,22 @@ For a different GPU or an existing installation, start with the
 [fresh-build and snapshot route map](../../docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md)
 before using this Z790-specific sequence.
 
+For an Intel GPU adaptation, use the separate [Intel build reproducibility
+and recovery guide](../../docs/INTEL-BUILD-REPRODUCIBILITY.md): explicit Xcode
+selection, stock staging permissions, per-file Kaby/scoped RenderBox checks
+and offline resume are separate from this board's image/EFI procedure.
+Its [signing follow-up](../../docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant)
+also covers the exactly reproduced 18-path signature-reservation variant and
+the unchanged-reference recovery in a separate offline copy.
+That route leaves reference hashes unchanged and does not qualify another
+board's BootKC or physical boot.
+
+For the HP ZBook Fury 17 G7/UHD 630 adaptation, use the
+[public ZBook handoff](../../docs/ZBOOK-UHD630-BUILD.md). It retains the
+existing ZBook EFI, registers the Kaby role in the original board recipe,
+and gives the later combined scoped RenderBox/Full-Sync native snapshot
+steps. The real ZBook image/collection review and hardware test remain pending.
+
 **First-setup preflight for a newly built image:** verify that the EFI
 actually used has no `prev-lang:kbd` in OpenCore `NVRAM/Add` and has it once
 in `NVRAM/Delete` under Apple GUID

@@ -169,10 +169,13 @@ def build(args) -> dict:
         "-framework", "Foundation", "-framework", "Metal", "-framework", "IOSurface",
         "-framework", "CoreFoundation", source, "-o", helper)
     helper.chmod(0o755)
-    run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", helper)
+    run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none",
+        "--signature-size", "0", helper)
     if not rb:
-        run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", executable)
-    run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none", container)
+        run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none",
+            "--signature-size", "0", executable)
+    run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none",
+        "--signature-size", "0", container)
     run("/usr/bin/codesign", "--verify", "--deep", "--strict", container)
     run("/usr/bin/lipo", helper, "-verify_arch", "x86_64")
     require(engine.text_hash(executable) == engine.text_hash(args.input / executable_rel),

@@ -1,0 +1,228 @@
+{
+  "build_checks": {
+    "fresh_stages_01_through_09": "PASS; controlled 18000 default applied only to calls lacking an explicit reservation",
+    "full_sync_first_install_manifest_sha256": "1349957ed1164d747e28392571a87eb0ab419d40b2f9c5217305d201e3aebca9",
+    "full_sync_post_install_manifest_sha256": "b8c8e0f44f0f57eae50dab2088c03ee27b851a39ec965e77f8ffe7a2b4245eb6",
+    "guard_checks": [
+      {
+        "exit_code": 0,
+        "passed": true,
+        "test": "known-read-only"
+      },
+      {
+        "exit_code": 1,
+        "passed": true,
+        "test": "reference-not-affected"
+      },
+      {
+        "exit_code": 1,
+        "passed": true,
+        "test": "input-output-overlap"
+      },
+      {
+        "exit_code": 1,
+        "passed": true,
+        "test": "changed-content-rejected"
+      }
+    ],
+    "hao_extensions_role_sha256": "0f41bd68ebbf32ac89a40d60f7a4bfc5df7f23141d2ef5c1c3a7a35922251653",
+    "radeonvii_shared_signer_regression": {
+      "helper_sha256": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297",
+      "matched_published_inventory": true,
+      "overlay_manifest_sha256": {
+        "overlay": "60434dee9f4194d881eba9d7ae5fea4c43747b17b904a100e834cecd18f48517"
+      },
+      "strict_signature": "PASS"
+    },
+    "recovered_candidate_resume_06_through_09": "PASS under same controlled default"
+  },
+  "controlled_reproduction": {
+    "differing_paths_from_canonical_reference": [
+      {
+        "path": "System/Library/Extensions/AppleIntelCFLGraphicsFramebuffer.kext/Contents/MacOS/AppleIntelCFLGraphicsFramebuffer",
+        "reference_sha256": "d483bc8a4b0af88e7293a937f859b16dca903847e1b265ca8010b343330b4663",
+        "reproduced_reported_sha256": "965e7d7314359840ce623f6ced4279e06d0ec0f8951162a981ff0847e3fe4e80",
+        "size_difference_bytes": 18000
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelCFLGraphicsVAME.bundle/Contents/MacOS/AppleIntelCFLGraphicsVAME",
+        "reference_sha256": "31780659befb7c1804251cab8dcae0cdd196414c09dbb72501b361399e5dcde3",
+        "reproduced_reported_sha256": "85b029af467c4ca22b1bb89c1efe18caa9a86870475294c2d975c2d4468843b2",
+        "size_difference_bytes": 18000
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/MacOS/libISAProfilerDyn.dylib",
+        "reference_sha256": "435082b14959a55e66b05027649c6bc80a375c00446bc8b546f3f96547333f65",
+        "reproduced_reported_sha256": "c68c614ab2a254c1601413cb35c620740cd9d1771897f08a618248a95d57806a",
+        "size_difference_bytes": 17984
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/MacOS/libMTLIGCCompilerPlugin.dylib",
+        "reference_sha256": "840846d655802ead9674ee6b4943711ed7214d29a5a283f25203346bbd74fe0a",
+        "reproduced_reported_sha256": "0b25274faa287b3108c58ea0f24dbc9a5975a16ae1f11550d4d29c899993386d",
+        "size_difference_bytes": 18000
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/MacOS/libigc.dylib",
+        "reference_sha256": "79c6bbea93a2232b4edcba95fd3e2cffdf13b40bd893fdbc2d0722cbab967cfb",
+        "reproduced_reported_sha256": "d6884e856cfda1cac96d5c15d2a6cd58bf1662b636a8ae4d85dc376c8f6c5acf",
+        "size_difference_bytes": 17984
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelKBLGraphics.kext/Contents/MacOS/AppleIntelKBLGraphics",
+        "reference_sha256": "ab380c9f9291f493caae4106d41e785e51f541b5d72a3f9f5c750f247457c780",
+        "reproduced_reported_sha256": "69f84a9babc18d8970221a0063a69cf8d68b146cff6822a343b2dc41e61ae111",
+        "size_difference_bytes": 18000
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelKBLGraphicsFramebuffer.kext/Contents/MacOS/AppleIntelKBLGraphicsFramebuffer",
+        "reference_sha256": "6fbba02f3ef032eb684b371dae7ca4c19d1719223018e75e12194c1cd45a31f0",
+        "reproduced_reported_sha256": "06af27db9fbf9ced57bc0935ec0c0755b364259ef926792ac0b3c5a9724e1d74",
+        "size_difference_bytes": 18000
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/MacOS/AppleIntelKBLGraphicsGLDriver",
+        "reference_sha256": "8f20540bd47faeecd8277363d4313b2b89cb84b7f55dec96e74463dcb2b76658",
+        "reproduced_reported_sha256": "c0128f4912bfe86480753b4c0f9c96910ea2f663cce53698de89a70115f8c1d8",
+        "size_difference_bytes": 17984
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/MacOS/libigdmd.dylib",
+        "reference_sha256": "ed097ed11bf1d7247c8f65ef787414b7e9fed87a466598bda0d7fb6c32e9fd1a",
+        "reproduced_reported_sha256": "36bfd8d8cf4fc73dbff0d1200868401558faf08d3cec301d9e0b4fd66c300afd",
+        "size_difference_bytes": 18000
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/_CodeSignature/CodeResources",
+        "reference_sha256": "4d45b4cefa1c5fa11f841d88abaf50744404500fa3b20931125979a385702f42",
+        "reproduced_reported_sha256": "fe1d647a230c370a1ca774a12aeaf4ed0c056d0c8007adc6809abdcaa8335cec",
+        "size_difference_bytes": 0
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelKBLGraphicsMTLDriver",
+        "reference_sha256": "367acf5f6c0849ceebc85f908acddd88493e09be59ab2b57d7f923d62cc4bb93",
+        "reproduced_reported_sha256": "dd905bbce6544ab9d14fbb60a218cd55df4990c8e92ae49df8ee2c0203b06da3",
+        "size_difference_bytes": 17984
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/MacOS/libigdmd.dylib",
+        "reference_sha256": "e65f93c332954d08db60bdd1ca071639cce028c0fd88fbe2d74035dd8bb38c9b",
+        "reproduced_reported_sha256": "d403d177325abb532ecbcaac2ba12a24a7ae14ada42d9e12a11682551f95dcca",
+        "size_difference_bytes": 18000
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/_CodeSignature/CodeResources",
+        "reference_sha256": "fbfd83ed7feb57554e2e0baeb14c0b35dc0e26ea89e34a860202fa0580f35e8b",
+        "reproduced_reported_sha256": "c41487e2f2fba70c37ade2fc6e0f8aab5d66831b420cbd2b49860ab5e2fdd184",
+        "size_difference_bytes": 0
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelKBLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelKBLGraphicsVADriver",
+        "reference_sha256": "e719342c0a3d84a7c16201ff8eb2e800c5ce0034b8ad47ca5e67a9817f8187b4",
+        "reproduced_reported_sha256": "ad9be0d31555b2d9d013a60759c8cf298289414839e85676278cba40b410f52a",
+        "size_difference_bytes": 18000
+      },
+      {
+        "path": "System/Library/Extensions/AppleIntelKBLGraphicsVAME.bundle/Contents/MacOS/AppleIntelKBLGraphicsVAME",
+        "reference_sha256": "5f7fba3d9de9d7ab7c8d413b0db9b690da57c577cbcd17976dd7424fd57751e1",
+        "reproduced_reported_sha256": "5efd2b3d8b4e43e008ffc96c20b452adb174718e4411a65687c029e1fcd42fbe",
+        "size_difference_bytes": 18000
+      },
+      {
+        "path": "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+        "reference_sha256": "9817defded3f1734eb29d3ec3bc83cb026a847c5e73e63bedaf9fb80c40f8383",
+        "reproduced_reported_sha256": "fabf5106d7b4afda8149f73da004f86c51159159e226dacc67dff2bb15b05bae",
+        "size_difference_bytes": 18000
+      },
+      {
+        "path": "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+        "reference_sha256": "6b6033ee5da3e6d1c58347e211783b8789fefe1890586022ba200a5ca57e438a",
+        "reproduced_reported_sha256": "be4c7aaf6d008c3f12cfa5f6820bec701a500098359ed8565edaad19bce92ccc",
+        "size_difference_bytes": 0
+      },
+      {
+        "path": "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib",
+        "reference_sha256": "968058de08a82238864b189cc6a56bb5f8f2849c3776e623c625b4b853d0c9d8",
+        "reproduced_reported_sha256": "7859403888c4e32cc24ed86d54aed3f661f1eac11707d8f4fa979d21e8fc2dd4",
+        "size_difference_bytes": 17984
+      }
+    ],
+    "entire_gpu_manifest_equal_to_supplied_report": true,
+    "entire_renderbox_manifest_equal_to_supplied_report": true,
+    "gpu_inventory_sha256": "b513fd0c01aae178e873edd0ea31a7ad6989741f8b09f49d87418af130cd6f25",
+    "inventory_differences": 0,
+    "inventory_entries": 151,
+    "method": "original Kaby stages with standard codesign --signature-size 18000; same pinned inputs/compiler/SDK; simulated older signing default on the local Intel host",
+    "renderbox_manifest_sha256": "2d7ffd11a0868112cb3591835841c994e878cabc30df461b5576e97b4d3bf4f0",
+    "stage_07_original_reference_lock": "correctly rejected the non-reference inventory"
+  },
+  "format": 1,
+  "limits": {
+    "apple_binaries_distributed": false,
+    "bootkc_link_or_image_assembly": "not run",
+    "full_six_family_pipeline_rerun": false,
+    "physical_zbook_uhd630_test": "pending",
+    "target_efi_changed": false,
+    "tester_recovery_on_25G5511c": "pending"
+  },
+  "local_host": {
+    "architecture": "x86_64",
+    "build": "26B131",
+    "codesign_sha256": "f9e0b219e5f934869f9647a2203bfd6bd00a819ad1bf9e617e9e6c14a4bef983"
+  },
+  "primary_source_references": [
+    "https://github.com/apple-oss-distributions/Security/blob/main/OSX/libsecurity_codesigning/lib/CodeSigner.cpp",
+    "https://github.com/apple-oss-distributions/Security/blob/main/OSX/libsecurity_codesigning/lib/signer.cpp"
+  ],
+  "public_tools_sha256": {
+    "tools/assemble_intel_family.py": "05a76090f9c5496427e7aca79ec7ee184d95cf387374e666858b0abe4b1d06c0",
+    "tools/intel_build_environment.py": "41c8e1c3f2292439213897c16ae0013eae019ea602c424b7a488607cb389e111",
+    "tools/intel_igpu_overlay.py": "e443aa34207344339259369fdb956c73c4bbda8266c317a7b04ee87d74d077ad",
+    "tools/reconcile_kaby_signatures.py": "8cf497820167f8dd48d23fe421a1cb0c348daa69e3c82da8959af26a72006ee9",
+    "tools/stage_intel_renderbox_helper.py": "9f33084429cc92d1b8d2049237d78ef3f635fce5ce3c762b296098db0b82f8a3",
+    "tools/stage_metal_sync_upgrade.py": "6f637520b02e8b62347609f8d19cc146a3e34cb5fba13c109046691b3c65e867",
+    "tools/stage_renderbox_ringsync_trial.py": "a74943902f469e55a88b2f755f4e3668b679ed76306c3743c0c920255a83b7ad"
+  },
+  "recovery": {
+    "base_renderbox_manifest_sha256": "9d550ab09ef5ca8c5435dd0a8a7b7331a90277f521d87b664e1621e31aa489da",
+    "gpu_entries": 151,
+    "gpu_hao_row_sha256": "a1ca7eacc3b2fbc5e0ea29478d374c28b7980bf7b45fe5ba4e297c609e3a2cf4",
+    "gpu_inventory_sha256": "4aa518a3f626cd2dedbf85a25b319cd5ed8fcf11bcda4443f51639fa10d44b06",
+    "gpu_manifest_sha256": "d061919117924d36e78b88a8238c95923e4f4d512df99e760eb592f3812161eb",
+    "method": "ditto to separate offline copy; standard ad-hoc codesign --signature-size 0; exact reference checks; no signature byte editing",
+    "original_candidate_changed": false,
+    "strict_complete_code_objects": 9,
+    "strict_mach_o_signatures": 16
+  },
+  "reported_tester_host": {
+    "architecture": "x86_64",
+    "build": "25G5511c",
+    "codesign_sha256": "6be71cbd66d01f2e81201a8b3de03ad9a397a4d422b9c9d5576da2e0de10342b"
+  },
+  "scope": "offline Intel build reproducibility; no System, EFI, BootKC or snapshot operation",
+  "source_basis_public_commit": "f096cad789810ff32b92aa2cff1484659688b45f",
+  "target_build": "26B131",
+  "toolchain": {
+    "adhoc_signature_size_argument": "0",
+    "clang_sha256": "bd27e506760168f19f1c82d80a6c9cdafd5fa7226f08c77b347c9d3e7cdb1028",
+    "codesign": "/usr/bin/codesign",
+    "codesign_allocate_sha256": "68174c4ff3eb58d8414f1b2e2bfb08da770acd57d3c90124d3133bd60e305eba",
+    "codesign_sha256": "f9e0b219e5f934869f9647a2203bfd6bd00a819ad1bf9e617e9e6c14a4bef983",
+    "global_xcode_selection_changed": false,
+    "host_architecture": "x86_64",
+    "host_build": "26B131",
+    "sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+    "sdk_version": "26.5",
+    "subprocess_umask": "0022"
+  },
+  "unchanged_reference_files_sha256": {
+    "evidence/christmas-metal-sync-offline-26b131.json": "8524d04d9e99d90dbc4d6549fa2aa3b6f1d9ae179ebdb8eef34be56916a4a60f",
+    "evidence/family-ringsync-offline-26b131.json": "4ddbbd440c39edee61f70b886f0e8a6600036ffaf1b414c022421ba4f1d6e7ca",
+    "evidence/offline-extensions-roles-26b131.json": "4e0ed347858dc3a64c1de956ef65e8bc0cbafbb63c5ae82ec731c0d19dc9e9af",
+    "tools/intel-reference/kaby-gpu-manifest.json": "d061919117924d36e78b88a8238c95923e4f4d512df99e760eb592f3812161eb",
+    "tools/intel-reference/kaby-scoped-renderbox-manifest.json": "9d550ab09ef5ca8c5435dd0a8a7b7331a90277f521d87b664e1621e31aa489da",
+    "tools/intel_build_reference.json": "b41164188136488e74365f245e06278b83fa6446a7de1aa2c14375882b766315",
+    "tools/intel_reproduced_rows.json": "7dde58691c8bb8e5bebb5b6080af1f237d970126b1076c33343a3304db8ec669",
+    "tools/metal_sync_inputs.json": "689c558942c186ffcc24b0b7fbdfb5c3f6a6f30d1bb70166f3a00127a64fbee5"
+  }
+}
