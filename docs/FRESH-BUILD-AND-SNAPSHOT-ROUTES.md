@@ -1,5 +1,12 @@
 # Golden Gate 26B131 graphics: fresh build or existing installation
 
+**Tiger Lake Iris Xe 8086:9a49:** use the [dedicated complete build/assembly/trial guide](IRIS-XE-9A49-BUILD.md).
+The candidate includes the kernel port, 81-file Xe userspace, scoped RenderBox
+and Full-Sync. It is offline built/linked; the Surface's actual image/EFI
+binding and hardware result remain open. Do not select Kaby/Ice or the older
+ring-only family builder for this port.
+
+
 **Intel build recovery:** [explicit Xcode/SDK selection, stock staging-mode
 checks and Kaby GPU/scoped RenderBox comparison/resume](INTEL-BUILD-REPRODUCIBILITY.md)
 are now available without changing the existing reference hashes or deploying

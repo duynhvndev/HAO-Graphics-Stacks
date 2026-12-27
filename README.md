@@ -33,6 +33,20 @@ members to an already booted System snapshot.
 
 ## Breaking News
 
+### December 27: experimental Iris Xe 8086:9a49 kernel and graphics port
+
+A separate **Tiger Lake Iris Xe / `8086:9a49`** candidate now combines a
+source-level Golden Gate kernel port, three TGL kernel extensions, the
+81-file Xe userspace stack, scoped RenderBox and final Full-Sync. Two complete
+builds match; CPU/native-input checks and an exact-UUID offline collection
+link pass. **No physical accelerated Xe boot or flicker-free Xe result is
+claimed.** macOS **27.2.1 / `26B131`** uses native Darwin **27.2.0** here.
+The [complete implementation and build/assembly/snapshot guide](docs/IRIS-XE-9A49-BUILD.md)
+and [test record](evidence/iris-xe-9a49-26b131.json) cover the inputs, owner-EFI
+trial derivative, Data role and fixed native rollback. Existing six-family
+Intel and AMD reference hashes are unchanged.
+
+
 ### December 27: public ZBook UHD 630 integration handoff
 
 The [complete ZBook continuation](docs/ZBOOK-UHD630-BUILD.md) and both
@@ -332,6 +346,7 @@ remain unconfirmed in the public report.
 | Intel Skylake HD 515/520/530, Iris 540/550/Pro 580 | [Source candidate, HAO role and test guide](docs/intel/SKYLAKE.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. HD 510 excluded. |
 | Intel Kaby/Coffee/Comet HD 615/620/630, Iris Plus 640/645/650/655, UHD 617/620/630 | [Source candidate, HAO role and test guide](docs/intel/KABY-COFFEE-COMET.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** exact-package Metal readback remains open. HD 610/UHD 610 excluded. |
 | Intel Ice Lake Iris Plus G4/G7 (`8a5a`, `8a5c`, `8a51`, `8a52`, `8a53`) | [Source candidate, HAO role and test guide](docs/intel/ICE-LAKE.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. G1 excluded. |
+| Intel Tiger Lake Iris Xe (`8086:9a49` only) | [Experimental source port and complete build guide](docs/IRIS-XE-9A49-BUILD.md) | **Offline built and exact-UUID linked**, with Xe GPUBundles, scoped RenderBox and Full-Sync. Owner Surface EFI/full-image binding and all physical GPU/display tests remain open. Other Xe IDs and later OS builds are excluded. |
 | Intel UHD 770 (`4680`, `a780`), Core Ultra 200S / 200S Plus (`7d67` documented) | [Local research registry](docs/intel/XE-FRONTIER.md) | **No HAO driver package or physical qualification yet.** External source routes require separate integration. |
 
 The table is an index, not an interchangeable driver or EFI list. The next
@@ -405,6 +420,12 @@ driver code, firmware and Apple files retain their own terms; see
 changes the licensing of NullMoth, RX4Darwin or Apple software.
 
 ## Credits
+
+- **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe):**
+  WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6)
+  are the foundation of the separate [experimental Iris Xe 9a49 HAO port](docs/IRIS-XE-9A49-BUILD.md).
+  Their inherited notices remain intact; KGP/Codex implemented the HAO port,
+  scoped integration and offline verification. Physical Xe qualification is open.
 
 - **[Jeremy Legendre / TCCPlus](https://github.com/jslegendre/tccplus), Dortania and [NullMoth / Liberator](https://github.com/nullmoth/liberator):** technique, configuration documentation and reviewed API reference for the separate [X299 app-permission repair](docs/APP-DEVICE-PERMISSIONS.md). The source and exact physical attribution are hosted in HAO-X299.
 - **KGP / HAO-X299:** Radeon VII adaptation, the two HAO helper binaries,

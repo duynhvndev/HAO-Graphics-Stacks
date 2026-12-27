@@ -3,6 +3,14 @@
 - **KGP / HAO-X299:** Radeon VII adaptation, the two HAO helper binaries,
   physical X299 testing and the build-specific documentation in this repo.
   Development, source review and documentation were carried out with **Codex**.
+- **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe):**
+  WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6)
+  supply the foundation of the experimental [Iris Xe 9a49 HAO port](docs/IRIS-XE-9A49-BUILD.md).
+  Its inherited vit9696/WhateverGreen/Lilu/MacKernelSDK attribution and source
+  licenses are retained. KGP/Codex implemented the separate exact-OS/device
+  kernel contract, local compiler/Metal/VA adapters, independent verification
+  and HAO recipe preparation. No physical Xe success is attributed to this
+  offline integration. [Notices and limits](tools/iris_xe/NOTICE.md).
 - **lythka and HAO contributors:** [HAO Patcher](https://github.com/lythka/hao-patcher)
   and [HAO Runtime](https://github.com/lythka/hao-runtime), the translation
   foundation used by the X299 project. The Intel build route pins

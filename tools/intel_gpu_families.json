@@ -96,6 +96,18 @@
   },
   "format": 1,
   "policy": "source build candidates; each target needs physical validation",
+  "experimental_targets": {
+    "tigerlake-9a49": {
+      "pci_ids": ["8086:9a49"],
+      "target_macos": "27.2.1",
+      "target_build": "26B131",
+      "darwin": "27.2.0",
+      "source_route": "https://github.com/b00t0x/WhateverXe",
+      "hao_builder": "tools/iris_xe/build.py",
+      "guide": "docs/IRIS-XE-9A49-BUILD.md",
+      "status": "offline kernel/GPU/scoped RenderBox/Full-Sync candidate; exact-UUID link verified; physical Xe boot untested"
+    }
+  },
   "research_targets": {
     "uhd770-adl-rpl": {
       "pci_ids": ["8086:4680", "8086:a780"],

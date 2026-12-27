@@ -1,5 +1,12 @@
 # Intel graphics candidates: offline and boot readiness
 
+**Separate Iris Xe 9a49 update:** the [dedicated port](IRIS-XE-9A49-BUILD.md)
+now includes an exact-UUID offline collection proof for its three TGL kernel
+extensions. That proof concerns this new 9a49 port, not the six donor-family
+packages documented below, and does not qualify the Surface's full image/EFI
+or physical boot. There is now an Xe test candidate; hardware remains open.
+
+
 This record applies to the six Golden Gate `26B131` Intel source families.
 It distinguishes four outcomes: an **offline GPU/RenderBox build**, a **static
 review of an exact target-board EFI**, a **linked and accepted BootKC**, and a

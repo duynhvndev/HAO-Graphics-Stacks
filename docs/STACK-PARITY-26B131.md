@@ -1,5 +1,16 @@
 # GPU candidate parity and installation boundaries on `26B131`
 
+**December 27 Iris Xe addition:** the separate [Tiger Lake 9a49 candidate](IRIS-XE-9A49-BUILD.md)
+now has kernel, GPU/Data, scoped RenderBox and final Full-Sync outputs, with
+independent builds and an exact-UUID offline link. Hardware remains untested.
+It is additional to the historical 10-family ring-only and 13-output full-sync
+checkpoints below; their counts and reference hashes are retained.
+
+| Separate experimental port | GPU / kernel role | Scoped RenderBox / Full-Sync | Qualification |
+| --- | --- | --- | --- |
+| Iris Xe physical/effective 8086:9a49 | 3 TGL kexts, EFI WEX, 81 Data files; exact-UUID offline link | Scoped 4; final first-install 5 / update 4 | Offline verified; Surface final image/EFI binding and all physical tests open |
+
+
 **December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](RADEON-VII-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
 
 **December 24 full synchronization update:** after the GPU/RenderBox base

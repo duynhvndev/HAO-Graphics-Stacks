@@ -1,0 +1,807 @@
+{
+  "additional_final_checks": [
+    {
+      "passed": true,
+      "test": "board-efi"
+    },
+    {
+      "passed": true,
+      "test": "golden-run"
+    },
+    {
+      "passed": true,
+      "test": "readback-compile"
+    },
+    {
+      "passed": true,
+      "test": "non-xe-probe-refusal"
+    }
+  ],
+  "candidate": "IrisXe-9a49-26B131-GG1",
+  "compiler_route_comparisons": 24010,
+  "cpu_suite": {
+    "boundaries": "CPU/ASan/UBSan and exact Golden Gate/Tahoe original-kernel replays; optional native omissions are not GPU passes",
+    "failed": [],
+    "fully_executed": false,
+    "optional_omissions": {
+      "adlp_video_route_native": [
+        "accelerator"
+      ],
+      "adls_clock_native_native": [
+        "donor"
+      ],
+      "adls_ddi_power_native": [
+        "donor"
+      ],
+      "adls_donor_native": [
+        "donor"
+      ],
+      "adls_panel_pwm_native": [
+        "donor"
+      ],
+      "bigsur_pmap_native": [
+        "BigSur"
+      ],
+      "display13_agdc_native": [
+        "donor"
+      ],
+      "display13_alt_boot_native": [
+        "donor"
+      ],
+      "display13_aux_native": [
+        "donor"
+      ],
+      "display13_boot_handoff_native": [
+        "donor"
+      ],
+      "display13_boot_resource_native": [
+        "donor",
+        "accelerator"
+      ],
+      "display13_combo_clock_native": [
+        "donor"
+      ],
+      "display13_ddc_native": [
+        "donor"
+      ],
+      "display13_panel_runtime_native": [
+        "donor"
+      ],
+      "display13_port_wait_native": [
+        "donor"
+      ],
+      "display13_retirement_native": [
+        "donor"
+      ],
+      "display13_scanout_native": [
+        "donor",
+        "accelerator",
+        "wex_release"
+      ],
+      "display13_shutdown_native": [
+        "donor"
+      ],
+      "display13_sst_native": [
+        "donor"
+      ],
+      "display13_tc_native_native": [
+        "donor"
+      ],
+      "display13_tc_preparation_native": [
+        "donor"
+      ],
+      "display13_training_lease_native": [
+        "donor"
+      ],
+      "dp_channel_equalization_native": [
+        "donor",
+        "wex_release"
+      ],
+      "dp_training_interval_native": [
+        "donor"
+      ],
+      "dsi_aperture_adapter_native": [
+        "donor"
+      ],
+      "dsi_apple_adapter_native": [
+        "donor"
+      ],
+      "dsi_apple_timing_native": [
+        "donor"
+      ],
+      "dsi_backing_adapter_native": [
+        "accelerator"
+      ],
+      "dsi_backing_native": [
+        "accelerator"
+      ],
+      "dsi_boot_probe_native": [
+        "donor"
+      ],
+      "dsi_native_cache_native": [
+        "donor"
+      ],
+      "dsi_native_mode_native": [
+        "donor"
+      ],
+      "dsi_path_disposal_native": [
+        "donor"
+      ],
+      "dsi_port_adapter_native": [
+        "donor"
+      ],
+      "dsi_surface_native": [
+        "donor"
+      ],
+      "dsi_update_dispatch_native": [
+        "donor"
+      ],
+      "framebuffer_common_native": [
+        "donor"
+      ],
+      "framebuffer_donor_runtime_native": [
+        "donor"
+      ],
+      "framebuffer_training_registration_native": [
+        "donor"
+      ],
+      "host_power_native": [
+        "host"
+      ],
+      "monterey_pmap_native": [
+        "Monterey"
+      ],
+      "sequoia_pmap_native": [
+        "Sequoia"
+      ],
+      "small_gt_urb_native": [
+        "accelerator"
+      ],
+      "sonoma_pmap_native": [
+        "Sonoma"
+      ],
+      "tgl_agdc_port_status_native": [
+        "donor"
+      ],
+      "tgl_aux_native_native": [
+        "donor"
+      ],
+      "tgl_blit_copy_native": [
+        "accelerator"
+      ],
+      "tgl_boot_depth_native": [
+        "donor"
+      ],
+      "tgl_boot_power_native": [
+        "donor"
+      ],
+      "tgl_ccs_alignment_native": [
+        "accelerator",
+        "ccs_records"
+      ],
+      "tgl_ccs_native": [
+        "accelerator"
+      ],
+      "tgl_combo_aux_firmware_native": [
+        "donor",
+        "wex_release"
+      ],
+      "tgl_completion_cache_native": [
+        "accelerator"
+      ],
+      "tgl_cps_color_pipe_native": [
+        "accelerator"
+      ],
+      "tgl_disable_native_native": [
+        "donor"
+      ],
+      "tgl_display_retention_native": [
+        "donor"
+      ],
+      "tgl_dkl_signal_native": [
+        "donor",
+        "linux_tables"
+      ],
+      "tgl_edp_training_rate_native": [
+        "donor"
+      ],
+      "tgl_ff_dop_native": [
+        "accelerator"
+      ],
+      "tgl_ff_mode_native": [
+        "accelerator"
+      ],
+      "tgl_gt2_urb_native": [
+        "accelerator"
+      ],
+      "tgl_hdmi_wiring_native": [
+        "donor"
+      ],
+      "tgl_heap_depth_native": [
+        "accelerator"
+      ],
+      "tgl_iosurface_compression_native": [
+        "accelerator"
+      ],
+      "tgl_mode_native_native": [
+        "donor"
+      ],
+      "tgl_object_preemption_native": [
+        "accelerator"
+      ],
+      "tgl_object_selector_native": [
+        "accelerator"
+      ],
+      "tgl_outer_flush_native": [
+        "accelerator"
+      ],
+      "tgl_panel_depth_route_native": [
+        "donor"
+      ],
+      "tgl_panel_timing_native": [
+        "donor"
+      ],
+      "tgl_pcode_edram_native": [
+        "pcode_donor"
+      ],
+      "tgl_power_fuses_native": [
+        "donor"
+      ],
+      "tgl_push_wait_native": [
+        "accelerator"
+      ],
+      "tgl_recovery_native": [
+        "accelerator",
+        "ioaccel"
+      ],
+      "tgl_render_flush_native": [
+        "accelerator"
+      ],
+      "tgl_reset_poll_native": [
+        "accelerator"
+      ],
+      "tgl_retained_depth_native": [
+        "donor"
+      ],
+      "tgl_rpcs_native": [
+        "accelerator"
+      ],
+      "tgl_semaphore_tlb_native": [
+        "accelerator"
+      ],
+      "tgl_tc_mode_native": [
+        "donor"
+      ],
+      "tgl_tc_native_native": [
+        "donor"
+      ],
+      "tgl_tlb_preparser_native": [
+        "accelerator"
+      ],
+      "tgl_vdenc_native": [
+        "accelerator"
+      ],
+      "ventura_pmap_native": [
+        "Ventura"
+      ],
+      "xelp_forcewake_irq_native": [
+        "accelerator"
+      ],
+      "xelp_video_irq_native": [
+        "accelerator"
+      ]
+    },
+    "passed": 234
+  },
+  "documentation_cli_checks": [
+    {
+      "passed": true,
+      "test": "build.py --help"
+    },
+    {
+      "passed": true,
+      "test": "register_assembly.py --help"
+    },
+    {
+      "passed": true,
+      "test": "check_installed_gpu.py --help"
+    },
+    {
+      "passed": true,
+      "test": "check.py --help"
+    },
+    {
+      "passed": true,
+      "test": "test_userspace_guards.py --help"
+    },
+    {
+      "passed": true,
+      "test": "package_kernel_role.py --help"
+    },
+    {
+      "passed": true,
+      "test": "check_collections.py --help"
+    },
+    {
+      "passed": true,
+      "test": "build_renderbox.py --help"
+    },
+    {
+      "passed": true,
+      "test": "install_data.py --help"
+    },
+    {
+      "passed": true,
+      "test": "stage_userspace.py --help"
+    },
+    {
+      "passed": true,
+      "test": "test_compiler_route.py --help"
+    },
+    {
+      "passed": true,
+      "test": "prepare_assembly.py --help"
+    },
+    {
+      "passed": true,
+      "test": "guide-0-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-0-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-1-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-1-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-2-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-2-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-3-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-3-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-4-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-4-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-5-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-5-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-6-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-6-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-7-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-7-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-8-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-8-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-9-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-9-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-10-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-10-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-11-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-11-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-12-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-12-bash"
+    },
+    {
+      "passed": true,
+      "test": "guide-13-zsh"
+    },
+    {
+      "passed": true,
+      "test": "guide-13-bash"
+    },
+    {
+      "broken": [],
+      "passed": true,
+      "test": "new/current relative documentation links"
+    }
+  ],
+  "existing_family_reference_hashes_changed": false,
+  "existing_six_family_map_unchanged": true,
+  "final_tool_sources_sha256": {
+    "build.py": "fe1d7ce4cf4f4b72c695a4877683d3832805cb5cea49605969ffbe9936811452",
+    "build_renderbox.py": "56cc423f7447babdbd212d89d5ef8cda6c13c632541093c0965cc98d8f6e76c5",
+    "check.py": "cd89681ee3e82954304c2bf78a2ce407320d4ae9cce2fba192bd237bc7fb7445",
+    "check_collections.py": "937553d9e4409965115fafe8ecf492802aa2471938f6336d1339942769dbc3d1",
+    "check_installed_gpu.py": "e8bdca702168d8055b51c042a67609bcdec523d6df7827e612b4715f623b0fe9",
+    "hao-board-reference.patch": "dde317f39f7352d0f021fe418e4a4acef66ce8e82353b66b8baf10b8864d71ca",
+    "install_data.py": "d3de097d3744891e29b8c5766b5aca1a822f7e0a50924ba96b8166f631600c3b",
+    "macho_read.py": "9cd3087a0024c00c5cf9c24e77d5adccf3e7df9bfc95236f262bb4d5625d1605",
+    "metal_readback.m": "a0dfa7f31485770a40655ac23da9af7488e2281f56305eb6a81d0758c843bf5b",
+    "native_metal_api_probe.m": "4ed720d4e55b03f93f69bf1d009ebe5444dcbfeee66038f3d0c5fd4f07414a67",
+    "package_kernel_role.py": "71ecf3208d7a69e203b64c9500a55e4b0ed83775d26effb14c18802de7a71229",
+    "prepare_assembly.py": "b80327857c7fe2ddcb6c25dd7a2b47bc5d7aa1a96c461c2d246a85aa8651aa3e",
+    "register_assembly.py": "51b417b2f105578af9a18a1315055e459607456b9d0ea6a291d72c0f5d6cfb6d",
+    "stage_userspace.py": "7de839202213d585bd6d9a22d26ba3d4889d2ac47dc0f90bfc488a56ae954057",
+    "test_compiler_route.py": "75556cb919cfd0c4f629448e941a8bd32cb4d8d0adc65586d5622c2a40139f35",
+    "test_userspace_guards.py": "efff6bcfd451b2aa1fc7620697fe3cb497b11a8bc43cef41ad848a6ffc42f29c",
+    "whateverxe-0.9.0-goldengate.patch": "888bae14e9fd8dbaf896b02679afd00c7fe2e208b64ffb821a47b58f4bc152f6",
+    "xe_compiler_route.c": "f461173d23e2e24c6e1460a95f5cea808fe0132657b5eb0bfb80d71b5bf63d0c"
+  },
+  "format": 1,
+  "handoff_fixture_results": [
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "clone"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "checkout"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "public-haopatch"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "public-board-reference-patch"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "prepare-positive"
+    },
+    {
+      "exit": 1,
+      "passed": true,
+      "test": "prepare-existing-refused"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "register-positive"
+    },
+    {
+      "exit": 1,
+      "passed": true,
+      "test": "register-existing-refused"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "xe9a49_extensions-real-lock"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "xe9a49_userspace-real-lock"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "surface_xe9a49_reference_efi-real-lock"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "actual-haoplan"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "actual-haorecipe"
+    },
+    {
+      "exit": 0,
+      "passed": true,
+      "test": "installed-files-positive"
+    },
+    {
+      "exit": 1,
+      "passed": true,
+      "test": "installed-data-tamper-refused"
+    },
+    {
+      "exit": 1,
+      "passed": true,
+      "test": "live-install-refused"
+    }
+  ],
+  "independent_builds": {
+    "caller_umasks_compared": [
+      "0077",
+      "0022"
+    ],
+    "comparison_scope": "two complete source-builder runs; file SHA-256, modes and symlink targets; HAO role scope checked separately",
+    "efi_inventory_entries": 3,
+    "kernel_role_inventory_entries": 3715,
+    "payloads_equal": true,
+    "renderbox_inventory_entries": 55,
+    "subprocess_umask": "0022",
+    "user_files": 81
+  },
+  "independent_review": {
+    "additional_native_replays": [
+      "TGL VDEnc production registration",
+      "TGL blit copy",
+      "TGL push wait",
+      "actual native GG IOSurface ABI and pmap caller",
+      "full archive version parser"
+    ],
+    "fresh_context": true,
+    "known_omission": "two optional URB replays require a different preserved upstream driver hash and were not claimed as executed",
+    "resolved_findings": [
+      "matching dSYM UUID after normalization",
+      "exact parsed Darwin patch in all three companion predicates",
+      "device scope before early firmware capture",
+      "correct APFS source from checked native Tahoe role",
+      "real HAO row/mode checks before and after registration copies",
+      "complete Compat exported register/DSB and binding entry physical/effective Golden Gate scope"
+    ],
+    "technical_clearance": "all reported material findings resolved in final source and reproduced artifacts; bounded offline clearance only"
+  },
+  "installed_system_efi_snapshot_changes": false,
+  "kernel_outputs": {
+    "candidate": "IrisXe-9a49-26B131-GG1",
+    "family": "tigerlake-9a49",
+    "hao_role_sha256": "39298e766df9fb158fed62a7a352a136948e64e28d2417dc9be618f884f01a8b",
+    "installed_system_efi_snapshot_changes": false,
+    "kernel_collection_status": "requires final link and UUID inspection",
+    "kernel_kexts_to_verify": [
+      "AppleIntelTGLGraphics",
+      "AppleIntelTGLGraphicsFramebuffer",
+      "AppleIntelTGLCompat"
+    ],
+    "manifest_sha256": "f75e4e6c8e5c65b371d54d0a7043cea91f58366d4e896660c3f1f764448b91f7",
+    "operation": "hao-xe-extensions",
+    "physical_status": "not boot-tested on Xe"
+  },
+  "native_renderpass_abi": {
+    "legacy_copy_bytes": 192,
+    "new_tail_feature": "not represented; workload qualification pending",
+    "observed_on": "physical X299 native GG Metal API; not a Xe GPU execution result",
+    "size_bytes": 208
+  },
+  "native_snapshot_transaction_tests": "14 tests passed; no actual live Xe snapshot deployed",
+  "offline_link": {
+    "all_exact_xe_uuids_present_once": true,
+    "collection_sha256": "44ac89ff02c4f5e382b61ae5f50254eee1d38b95e384658a16b6331a945477e3",
+    "members": [
+      "com.apple.AppleGraphicsDeviceControl",
+      "com.apple.driver.AppleIntelTGLGraphics",
+      "com.apple.driver.AppleIntelTGLGraphicsFramebuffer",
+      "com.apple.driver.AppleMobileFileIntegrity",
+      "com.apple.iokit.CoreAnalyticsFamily",
+      "com.apple.iokit.IOACPIFamily",
+      "com.apple.iokit.IOAcceleratorFamily2",
+      "com.apple.iokit.IOGraphicsFamily",
+      "com.apple.iokit.IOPCIFamily",
+      "com.apple.iokit.IOReportFamily",
+      "com.apple.iokit.IOSurface",
+      "com.apple.kec.corecrypto",
+      "com.apple.kernel",
+      "com.apple.kext.CoreTrust",
+      "com.apple.security.AppleImage4",
+      "org.b00t0x.AppleIntelTGLCompat"
+    ],
+    "scope": "explicit Xe dependency closure linked as root against native GG kernel and Intel 25G342/KDK providers, in a private directory; not the final Surface whole-image KC/EFI binding",
+    "system_kc_probe_note": "the earlier explicit BootKC already held every requested member; no remaining sys binaries was not treated as a missing Xe member",
+    "xe_uuid": {
+      "com.apple.driver.AppleIntelTGLGraphics": "ba3aa1c0fe6b33b39d8573f848394e3d",
+      "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": "b6078743f7953202a55eea690fa40949",
+      "org.b00t0x.AppleIntelTGLCompat": "34be425c89fe5230ab18026d643a2106"
+    }
+  },
+  "patch_sha256": "888bae14e9fd8dbaf896b02679afd00c7fe2e208b64ffb821a47b58f4bc152f6",
+  "physical_tests": {
+    "accelerated_boot": false,
+    "full_sync_flicker": false,
+    "hdr": false,
+    "opencl_mpsgraph_va": false,
+    "render_compute": false,
+    "sleep_wake_external_display": false,
+    "surface_complete_image_built": false,
+    "surface_efi_supplied": false
+  },
+  "pins": {
+    "graphics_pkg": "70d5045937c3d34dabf6c5b7faf001bec904f6c64b6c1d4d0d350bea62200933",
+    "hao": "b3367205d7244fb4289a186cb487fea3f3a40235",
+    "lilu_debug": "e95df95d82e8b151047abf359ecd9c853755c59293e19dfcc3907da8fbd8cf89",
+    "sdk": "3f750085caa17ec3a7880f11c11bf4f48cd6a164",
+    "wex": "6a928354b034fa6f43eafba795d0293a6d8ea37c"
+  },
+  "renderbox_full_files": {
+    "Versions/A/RenderBox": {
+      "mode": "0o755",
+      "sha256": "5cc541ea9648b08f69fd9e09247c2e511d1c17d0ae943946eb2baaa8913b42e9"
+    },
+    "Versions/A/Resources/Info.plist": {
+      "mode": "0o644",
+      "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+    },
+    "Versions/A/Resources/archive.metallib": {
+      "mode": "0o644",
+      "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+    },
+    "Versions/A/Resources/default.metallib": {
+      "mode": "0o644",
+      "sha256": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230"
+    },
+    "Versions/A/Resources/version.plist": {
+      "mode": "0o644",
+      "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+    },
+    "Versions/A/_CodeSignature/CodeResources": {
+      "mode": "0o644",
+      "sha256": "621f4ee137c81deefefdfd6e366fbeb65db92ccaee3c1ead6e70bc2b7ab20bc0"
+    },
+    "Versions/A/libHAORingSync.dylib": {
+      "mode": "0o755",
+      "sha256": "796208373181be8f2cee8a6f6abba9d3d040ec9feef5c440ba57ae6f9cc38957"
+    },
+    "Versions/A/rbfix.dylib": {
+      "mode": "0o755",
+      "sha256": "564611b2398b36eb19ff47841ff002cd6a6dd11354a3d3384df95364ede26bff"
+    }
+  },
+  "renderbox_overlay_manifest_sha256": {
+    "full-sync-first": "1bfcbd23caa65fcab01d56fce324ad3a2fa3f7a3d88b52f119917f5a20218f98",
+    "full-sync-update": "3b20d739b891aa3b905a544fa2e311b968e9aa9d5af07280fccdf6d84810fc6a",
+    "scoped": "fcacb89a7b208f38a02f2afab7eb116bca3b15810751a576e74d9aa75c46da27"
+  },
+  "reviewed_wex_candidate_commit": "78d3dec957f0d110f1c30563c5f08198c45de05f",
+  "source_documentation_commit": "4900ac870e1c2704f0658276fcac25db777fe509",
+  "status": "offline experimental candidate; no physical Xe boot",
+  "target": {
+    "build": "26B131",
+    "darwin": "27.2.0",
+    "effective_pci": "8086:9a49",
+    "hardware_request": "Surface Laptop 4 / Core i5-1135G7",
+    "macos": "27.2.1",
+    "native_kernel_sha256": "3c9317518535791503970fbec322b9bba70e91f3a233536205ccd77b047ffc83",
+    "physical_pci": "8086:9a49"
+  },
+  "userspace_output_sha256": {
+    "Library/GPUBundles/AppleIntelTGLGraphicsGLDriver.bundle/Contents/Info.plist": "63bd87a014551ec08d80e00369fa68b812c891a516384255ed7043a07326722e",
+    "Library/GPUBundles/AppleIntelTGLGraphicsGLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsGLDriver": "aee980ffb5788e24b40e8d47c15723477f12a58a41a487e587e265fa2d04845e",
+    "Library/GPUBundles/AppleIntelTGLGraphicsGLDriver.bundle/Contents/MacOS/libigdmd.dylib": "9228206b6916b42f36de2f738342a41a001af86b18e35761c9bcf7440574f6fe",
+    "Library/GPUBundles/AppleIntelTGLGraphicsGLDriver.bundle/Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+    "Library/GPUBundles/AppleIntelTGLGraphicsGLDriver.bundle/Contents/_CodeSignature/CodeResources": "56f663d18f66ba8e3a40aa61b59f240c5bb6282a68188b0fbd5b050734ac5565",
+    "Library/GPUBundles/AppleIntelTGLGraphicsGLDriver.bundle/Contents/version.plist": "87a7d54c5eaf1782619d3ea7f31887ddbfb3663edb11132c956f4431c8904a3a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Info.plist": "0c9d2648b60ee2b8f6ed80a874efd46c0dcd37dd2ed6a71fa24ad43b0c05c800",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsMTLDriver": "5c74acbf06fff279cfe337eb59f1d92c00da61ec90d2c619be1dcc94f6aea4c6",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/CS": "cab6cfa1eb27e733d9e006e2d3a43359913ec547efbd3d2f74ce5aeddc49a0ed",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/descriptor.dylib": "14103ff5469cffb5f997979d7208461c7cccfa480a6fc5963bf77c089dd47132",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/impostor.dylib": "ce988df1dd78e994b0f318a8d0cbef800d79c8205a5b600508e7ad80da35af9a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/MacOS/libigdmd.dylib": "e9673d0f822474b2ce0b9da724814eeabe4b339a9a83654ae41b2f2fd0fee2f9",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/Intel-analysis.js": "9a6d8ae29878c659782d08e0f74f36db682f8be221308eefc3ed6f13fc4e60be",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/Intel-counters.plist": "652767873949ad5fd984a3188f512d1169e8ca4601aa2d065807d07eb90d8c9b",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/Intel-derived.js": "04ce1628b258cf016399c2ac448a2b6cdda9b27c00d48387b2c282e04d46aa0e",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/MetalStatistics-analysis.js": "497e5ae061a13d1687f656234589860eac9539e059cc2fa4e60e96d51c721456",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/MetalStatistics-counters.plist": "646b860455b5c4f382a1fbf1f18feeae57f7b2e4742f5dd124b9a955093f2a13",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/MetalStatistics-derived.js": "b40ad85d1cd303e0d074df38ace0885b26bf731ad72689deca004663c36bb5b2",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeBasic-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeBasic-counters.plist": "5bd3f6df0bf7a895e606d3ed466e5ee041311b6dba99a20d051311915f9ef642",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeBasic-derived.js": "3eba63962923da5b6648e38211abfa34e21c547fd96c0e3ac354888fb31aed76",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtended-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtended-counters.plist": "2d9511c237d8ef7ff11dcb912e0834a7ea60662e95c152f88d3adfa5ae67d232",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtended-derived.js": "465dc5fd7ac00e36d40ebf5b5bed0eef585ca77e254e76510fbd759c5dfcd4e2",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtra-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtra-counters.plist": "203a69cad8326d45bd95d4d0df98db42133f1c7db85e20c876a098ea225bd61d",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtra-derived.js": "b685ca9f218749823fe4f3c4f2b48e4ea08e9d04b82532eaaedda95da9cfe259",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeL3Cache-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeL3Cache-counters.plist": "cef3a14851a0cf1e616f4ba904406fe81efb6dd63aa7a5092463b2485f58cbb1",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeL3Cache-derived.js": "960ae6159eacf6a5f73060d7c309b6f1d33b742754e4417c7dee19425c227752",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/HDCAndSF-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/HDCAndSF-counters.plist": "09ab6682077f740bcdb3f7a7978448483905fdb96289180b3fcc448d80c5c248",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/HDCAndSF-derived.js": "75c9b724d8c4edff2ecb19aa58b8d32964037fff8d2f3d4266859c727ae07e9b",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_1-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_1-counters.plist": "f4911f2161a396d70a82808a7382772d86cb43c169693f83946c28997ee9d861",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_1-derived.js": "fd726e7546e1c282d52b6b33c5a70c316e205ee821139681f1b3d265ec4f0e94",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_2-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_2-counters.plist": "5bb7d25957b82b99a05fbba07ce288a1ddceb352a71e726f2eab6ecdc95de34b",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_2-derived.js": "db7abf337fd2652fc547123da390d750dc66c6696c4213b73412c80a275e6591",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_3-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_3-counters.plist": "e7b689c0760d86447b47795ffc97dab0c73f4a2d3a00c6ec8da2372584806585",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_3-derived.js": "4247fd3fec6a71aefd3f887c2dd54400a296f1e60bc2261bda9384b57db553b1",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryReads-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryReads-counters.plist": "27f86a9e64d4f1a8356468f3ef2e7941636d566855b4961fd902bb71a99ad837",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryReads-derived.js": "034c14c1cadc6b7a35f0a779500a8d3b12b6b35e94c136a63d2084bf1af3ae46",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryWrites-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryWrites-counters.plist": "b103902a3b0ed66b02222982f47bfb9d9b9d0de796ad7c76343bc98b320ec2e5",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryWrites-derived.js": "516abc6272f719e85a2a733427e63c2f444eade7f786286522405a58be0ccbbc",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RasterizerAndPixelBackend-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RasterizerAndPixelBackend-counters.plist": "8b2a82aeca01db7ef1c1f10f93ea2af1d7cd652fcfc54900f4fc6e87c4538c95",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RasterizerAndPixelBackend-derived.js": "594c929f5bbc76f081c4917abe376a2301a08851d13f557824f67b0cd7df7935",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderBasic-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderBasic-counters.plist": "9398649f76a4c594935ed2039bffa31804e201b6f06daee657eaa23b09c1b7ae",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderBasic-derived.js": "3bd58e5b0d9c2dee46ee0b4c66ac40b31307ecbc64b588b6f9a1f4082a0887ac",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderDX1x-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderPipeProfile-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderPipeProfile-counters.plist": "91d37256a81bc7b19679b3d739e94097d28cbad1398b5df6b3e4ecf7b6a19848",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderPipeProfile-derived.js": "c5fd64b6ade816803f8cfffff140fffc08579afafab02e703f6cb1a37e7b70c0",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/Sampler-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/Sampler-counters.plist": "36539837e0152f940b8b989dc5d6aef15309c21aa3992810a0018f20ccd9e14a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/Sampler-derived.js": "26a510292b4cf37a82531cd79bf93712fbe224d6a70b68b0ebecc2e644932d61",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_1-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_1-counters.plist": "5b927c12ed5ce0482bab6e988c97da41b9f35455c82b0eece45e402594df962a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_1-derived.js": "71e6ab7f49a84564578236d596a35fae3b36c0c1af0b39fc1a602d3fc42f175e",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_2-analysis.js": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_2-counters.plist": "b9fe583dbf8ca7542e5a24d7537f8fb946f3886f92184751326fe5cb40f04676",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_2-derived.js": "bca6a9d70c3b6907a6d0d1390ac6ae2e3bdaf2832cd70c19389c7d18d4a1281d",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/Resources/runtime.gpuencode.split": "c7eb393529eba8465fcdf22818e7ccb359796407688cc2e680b77f3b0491566a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/_CodeSignature/CodeResources": "61d89195cc1039e8563486bce8934007e8a9d99fd631b6ea5e7186f21cd3727a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsMTLDriver.bundle/Contents/version.plist": "87a7d54c5eaf1782619d3ea7f31887ddbfb3663edb11132c956f4431c8904a3a",
+    "Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/Info.plist": "3860edc1972450cd364b21c706f3e22bbc9314dc9f03eff51f4bcdccb3abd936",
+    "Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelTGLGraphicsVADriver": "f0885bb766f3f9ef1e02c162183b105ad5630903ee189dd280b542fe69dbca87",
+    "Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/P": "4d17c5bbf70dce54fb4887a12db278b0dcbdb34e6f207b7ca03e7cffdef46938",
+    "Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/TGLVA": "d22755f3e4fbc01f9228658bc9fd3ae8a61a03559d400cc36b07e99605c3ac4b",
+    "Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/_CodeSignature/CodeResources": "4901d6a735e8f9aa33387a9d8fc374d4a292e1999e9af1723e3ff0a9600a0cee",
+    "Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/version.plist": "87a7d54c5eaf1782619d3ea7f31887ddbfb3663edb11132c956f4431c8904a3a",
+    "Library/GPUBundles/XeCompilerAdapter.bundle/Contents/MacOS/adapter.dylib": "a9a67b8af0bdd969e42e2879885e1fcc560801b6dffb6c3aa05aba3817ce6365",
+    "Library/GPUBundles/XeCompilerAdapter.bundle/Contents/MacOS/libigc-tgl.dylib": "12255157b8fab952c030df49dbe7fea761376b18eb9434c911bc73627e308ada",
+    "Library/GPUBundles/XeCompilerAdapter.bundle/Contents/MacOS/runtime.igc64.bc": "da68b4fb83ed8c06dadd6b84e6983d1ee5262e8bdd5a83b57eafb00bb033370c",
+    "Library/GPUBundles/XeOpenCL/libCLVMIGCPlugin.dylib": "294bf68352a90f1d9f5a6a3b55a5d5351a8fbfdf22e0cfab20b61ac8030d3e07"
+  },
+  "userspace_predicate_replays": 6912,
+  "wex_base": "6a928354b034fa6f43eafba795d0293a6d8ea37c"
+}

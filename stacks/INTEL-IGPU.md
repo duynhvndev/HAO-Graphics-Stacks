@@ -1,5 +1,11 @@
 # Intel integrated graphics on HAO Golden Gate
 
+**Separate Iris Xe 9a49 test candidate:** the [kernel/GPU/scoped RenderBox/Full-Sync route](../docs/IRIS-XE-9A49-BUILD.md)
+is now built and exact-UUID linked offline for physical/effective 8086:9a49.
+No physical Xe boot is claimed. It uses its own builder, outside the six
+Apple/OCLP donor-family profiles below. Other Xe IDs remain outside this port.
+
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
@@ -13,7 +19,7 @@ HDR untested and desktop sluggishness still open. His native/signature and
 match, while a complete new installed Metal hash list remains pending.
 The other ten outputs await their own full-sync hardware tests.
 
-Six **different Intel graphics families** now have offline source candidates
+Six **Apple/OCLP Intel donor families** have offline source candidates
 with paired driver/RenderBox outputs. They are not a common installable driver,
 and no Apple graphics binary is redistributed here. The exact build, security
 and physical limits are in the [family build guide](../docs/INTEL-FAMILY-BUILD.md)
@@ -31,6 +37,7 @@ same release boundary for all six Intel families and the AMD roles.
 | Skylake HD / Iris | [Skylake](../docs/intel/SKYLAKE.md) | GPU/RenderBox reproduced; Intel BootKC and hardware test open |
 | Kaby / Coffee / Comet HD / UHD / Iris Plus | [Kaby/Coffee/Comet](../docs/intel/KABY-COFFEE-COMET.md), [hash recovery and resume](../docs/INTEL-BUILD-REPRODUCIBILITY.md) | GPU/RenderBox reproduced; Intel BootKC and exact-package hardware test open; reported ZBook RenderBox mismatch unresolved |
 | Ice Lake Iris Plus G4/G7 | [Ice Lake](../docs/intel/ICE-LAKE.md) | GPU/RenderBox reproduced for the five paired G4/G7 IDs; target EFI, BootKC and hardware test open. G1 excluded. |
+| Tiger Lake Iris Xe (`8086:9a49` only) | [Separate kernel/graphics/RenderBox/Full-Sync guide](../docs/IRIS-XE-9A49-BUILD.md) | Offline built and exact-UUID linked; physical Xe/Surface tests open; separate from six donor profiles |
 
 UHD 770 (`4680`, `a780`) and Z890 Core Ultra 200S / 200S Plus (with a
 documented `7d67` configuration) are

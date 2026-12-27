@@ -1,5 +1,11 @@
 # Intel family source builds for Golden Gate 26B131
 
+**Iris Xe update:** a separate [8086:9a49 kernel and graphics test candidate](IRIS-XE-9A49-BUILD.md)
+now exists, including scoped RenderBox and final Full-Sync. Its offline builds
+and exact-UUID KC link pass; physical Xe tests remain open. This page's six
+Apple/OCLP donor profiles and their reference hashes remain unchanged.
+
+
 **Build reproducibility:** use the [explicit Xcode selection, stock-role
 permission checks and Kaby recovery/resume guide](INTEL-BUILD-REPRODUCIBILITY.md)
 when a reference hash differs. The reference hashes remain unchanged.
@@ -44,7 +50,8 @@ they are separately staged userspace overlays, not physical Intel results.
 ## Families and device profiles
 
 There are five additional driver families beyond the existing HD 4000 work,
-so **six driver families in total**. Shared build tools avoid maintaining a
+so **six Apple/OCLP donor families in this builder**. The separate Iris Xe9a49
+port uses its dedicated guide above. Shared tools avoid maintaining a
 separate source tree for every retail GPU name.
 
 | Driver family | Models covered by the source profile | Driver / framebuffer |

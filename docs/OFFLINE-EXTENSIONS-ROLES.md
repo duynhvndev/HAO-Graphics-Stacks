@@ -1,5 +1,11 @@
 # Offline HAO extensions roles for eight GPU targets
 
+For the separate **Tiger Lake Iris Xe 8086:9a49** kernel/GPU test candidate,
+use the [dedicated source/role/assembly guide](IRIS-XE-9A49-BUILD.md).
+Its TGL kernel role and Data GPUBundles have an offline link proof; they do
+not use the six-family donor-copy builder or establish a physical Xe result.
+
+
 **Scope:** these are local, Apple-derived `extensions` roles for HAO Golden Gate
 `26B131`, built on the Intel X299 from the pinned Tahoe `25G342` donor. They
 are neither bootable images nor GPU test results. No Apple program or generated
