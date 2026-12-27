@@ -1,0 +1,57 @@
+{
+ "Lilu.kext": {
+  "kind": "local",
+  "source": "owner's booting Tahoe Z690 EFI",
+  "files": {
+   "Contents/Info.plist": "b7798755a2dda3006783341efa5837444ceda21c7a743651276e1accbb8d4dd3",
+   "Contents/MacOS/Lilu": "ff98508b40a1eb5fb477029db8886412520f8e39965279ea331c99e3d2e3b274"
+  }
+ },
+ "CryptexFixup.kext": {
+  "kind": "local",
+  "source": "Acidanthera CryptexFixup 1.0.5 RELEASE",
+  "files": {
+   "Contents/Info.plist": "e386c05d7b41fefe2c9f9c6da2042ad1c95561adc1439b7f1c8a6ea0f987dc37",
+   "Contents/MacOS/CryptexFixup": "7d746c6a07f3afdd53235d7a7d5bb3a1f2ed94e8dd99eeeabb0e54c04e8444f7"
+  }
+ },
+ "VirtualSMC.kext": {
+  "kind": "local",
+  "source": "owner's booting Tahoe Z690 EFI",
+  "files": {
+   "Contents/Info.plist": "6d3cf2e1ee61a428b3477cb332fbd285eba715ecfceb12a05cc7b3fda2b95f89",
+   "Contents/MacOS/VirtualSMC": "b55cd581b0127fe1a0ac050a69129ba5012b4547f6a9d1abfa3ad41849a2a246"
+  }
+ },
+ "WhateverGreen.kext": {
+  "kind": "local",
+  "source": "owner's booting Tahoe Z690 EFI",
+  "files": {
+   "Contents/Info.plist": "6e973a3dc47f4b707828cb8f790f3a4cc4e32d9b01accfcb6c2433f8e6cffb45",
+   "Contents/MacOS/WhateverGreen": "17944705056d6d929661da2b60dd859e753228aad3ea96a3e8d0d803bc30bd45"
+  }
+ },
+ "NVMeFix.kext": {
+  "kind": "local",
+  "source": "owner's booting Tahoe Z690 EFI",
+  "files": {
+   "Contents/Info.plist": "37c3f3927190728514ea7a352ae3909c23c9c76bb6305cea4d7445fabdb31a30",
+   "Contents/MacOS/NVMeFix": "3e2632eaf09c6cb87e88c5681371e194c53b6653ddbf8693f0bbb1ae42470ef8"
+  }
+ },
+ "USBToolBox.kext": {
+  "kind": "local",
+  "source": "owner's booting Tahoe Z690 EFI",
+  "files": {
+   "Contents/Info.plist": "f6095d4d3b026aa05169a71b32313d343ab4ac114a2be667dd64479d6643cab3",
+   "Contents/MacOS/USBToolBox": "c5c8dc205a079ee3f90b7875fb5ff622e4f15d32f29cf519123dab2822c422b7"
+  }
+ },
+ "UTBMap.kext": {
+  "kind": "local",
+  "source": "owner's booting Tahoe Z690 EFI",
+  "files": {
+   "Contents/Info.plist": "60d595cce905d83b87a07603b430573240469e251ce7fdcd6500d2dda997f512"
+  }
+ }
+}

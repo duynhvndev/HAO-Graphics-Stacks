@@ -1,0 +1,12 @@
+--- a/profiles/ScopedRenderBoxFix-FileProvider-20261220.m
++++ b/profiles/ScopedRenderBoxFix-FileProvider-20261220.m
+@@ -17,6 +17,9 @@
+     "/System/Library/CoreServices/iconservicesagent",
+     "/System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter",
+     "/System/Library/CoreServices/MenuBarAgent.app/Contents/MacOS/MenuBarAgent",
++    /* Share panel and AirDrop window: started anew for each share, so activated before their first frame. */
++    "/System/Library/PrivateFrameworks/ShareKit.framework/Versions/A/PlugIns/ShareSheetUI.appex/Contents/MacOS/ShareSheetUI",
++    "/System/Library/PrivateFrameworks/FinderKit.framework/Versions/A/PlugIns/AirDrop.appex/Contents/MacOS/AirDrop",
+ };
+ 
+ /* UI hosts observed on the physical X299. Keep widgets and dynamic icons. */
